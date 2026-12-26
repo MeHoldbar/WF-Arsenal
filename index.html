@@ -2070,6 +2070,9 @@ header#side{position:fixed;left:0;right:0;top:0;bottom:auto;width:auto;height:56
 /* circuit: filled NOW tag above this week's number */
 #circPage .cxn.now:after{display:block!important;content:"NOW"!important;top:-9px!important;bottom:auto!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:auto!important;height:auto!important;margin:0!important;border-radius:6px!important;padding:2px 8px;background:var(--MC)!important;color:var(--on)!important;font:800 10px Inter,sans-serif;letter-spacing:.1em}
 #circPage .cxw{margin-top:14px!important}
+/* align the page header to the same spot on every page */
+#wheelPage>.pgh,#sellPage>.pgh,#buyPage>.pgh,#setsPage>.pgh{margin:6px 4px 18px}
+#dyPage>.pgh,#rcPage>.pgh,#alPage>.pgh,#ampPage>.pgh{margin-top:-2px}
 #setsPage{max-width:1528px;margin:0 auto;width:100%}#setsPage[hidden]{display:none}
 #setsPage .mut{color:var(--mut);font-size:13px}
 #setsPage .shd{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:20px 26px;margin-bottom:20px;background:radial-gradient(60% 140% at 100% 0,color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%),color-mix(in srgb,var(--panel) 94%,var(--acc))}
