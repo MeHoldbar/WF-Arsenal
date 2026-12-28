@@ -2561,6 +2561,67 @@ header#side{position:fixed;left:0;right:0;top:0;bottom:auto;width:auto;height:56
 #ampPage .rcl .jfoot .arall:not([hidden]):has(+.csSave:not([hidden]))::after{content:" ·";margin:0 6px 0 6px;color:var(--mut)}
 #ampPage .rcl .jfoot .csSave{display:inline;width:auto;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--mut);font:600 11.5px Inter,sans-serif;cursor:pointer}
 #ampPage .rcl .rcnote{display:none}
+/* set header shared by Assembly and Craft Planner */
+.hdr2{display:flex;justify-content:center;align-items:center;gap:8px;margin:2px 0 12px}
+.hdr2 b{font:800 13px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--acc);cursor:text;min-width:0;overflow-wrap:anywhere}
+.hdr2 button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:14px;padding:2px 4px}
+.hdr2 button:hover{color:var(--fg)}.hdr2 .hdel{color:#d9606a}.hdr2 .hdel:hover{color:#e8727c}
+.hdr2 input{flex:1;min-width:0;box-sizing:border-box;padding:6px 10px;border-radius:9px;border:1px solid var(--gold);background:color-mix(in srgb,var(--bg) 70%,#000);color:var(--fg);font:700 16px Barlow,system-ui,sans-serif;text-align:center}
+#ampPage h3 em#ampN,#asmL h3 em{display:none}
+
+/* planner rows (Assembly style) */
+
+#rcPage .arow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:color-mix(in srgb,var(--fg) 4%,transparent)}
+#rcPage .arow .an{flex:1;min-width:0}
+#rcPage .arow .an b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rcPage .arow .an small{display:block;color:var(--mut);font-size:11px;margin-top:1px}
+#rcPage .arow .amp-badge{font-size:13px;padding:2px 7px}
+#rcPage .arow .xx{width:22px;height:22px;padding:0;border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px;line-height:1}
+#rcPage .arow .xx:hover{color:var(--fg)}
+#rcPage .arow .an b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+/* Assembly lists: tick = counted, drag = reorder */
+#rcPage .arow{display:grid;grid-template-columns:14px 22px auto minmax(0,1fr) 18px;align-items:center;gap:9px;padding:9px 8px 9px 6px;position:relative}
+#rcPage .arow .an{min-width:0}
+#rcPage .arow .an b{white-space:normal;overflow:visible;text-overflow:clip;word-break:normal;overflow-wrap:break-word;font:600 12.5px Inter,sans-serif;line-height:1.35}
+#rcPage .arow .arh{width:14px;height:26px;padding:0;border:0;background:none;color:var(--mut);cursor:grab;font-size:13px;line-height:1;letter-spacing:-3px;opacity:.55}
+#rcPage .arow:hover .arh,#rcPage .arow .arh:focus-visible{opacity:1;color:var(--fg)}
+#rcPage .arow .asw{width:22px;height:22px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--fg) 45%,transparent);background:none;display:grid;place-items:center;color:var(--on);cursor:pointer;padding:0}
+#rcPage .arow .asw svg{width:12px;height:12px;opacity:0}
+#rcPage .arow .asw.on{background:var(--acc);border-color:var(--acc)}#rcPage .arow .asw.on svg{opacity:1}
+#rcPage .arow.off{opacity:.5;background:transparent;border-style:dashed}
+#rcPage .arow.off .an b{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--fg) 40%,transparent)}
+#rcPage .rcl .arow{grid-template-columns:14px 20px auto minmax(10px,1fr) auto 14px;gap:7px;padding:7px 0 7px 0;margin:0;border:0;border-radius:0;background:none}
+#rcPage .rcl .arow.off{background:none;border:0;opacity:.45}
+#rcPage .rcl .arow .asw{width:20px;height:20px;border-radius:6px}
+#rcPage .rcl .arow .amp-badge,#rcPage .rcl .arow .arlab{background:none;border:0;border-radius:0;padding:0;font:800 14px 'Chakra Petch',Inter,sans-serif;letter-spacing:0;color:var(--gold);white-space:nowrap}
+#rcPage .rcl .arow .arl{align-self:center;height:0;border-bottom:1.5px dotted color-mix(in srgb,var(--fg) 24%,transparent);min-width:8px;transform:translateY(1px)}
+#rcPage .rcl .arow .an{text-align:right;max-width:190px}
+#rcPage .rcl .arow .an b{display:block}
+#rcPage .rcl .arow .an b:empty{display:none}
+#rcPage .rcl .arow.off .arlab,#rcPage .rcl .arow.off .amp-badge{text-decoration:line-through}
+#rcPage .rcl .arow .xx{width:14px;padding:0;text-align:right}
+#rcPage .rcl .arow{grid-template-columns:14px 20px minmax(0,1fr) auto 14px!important;cursor:pointer;padding:6px 0!important;position:relative}
+#rcPage .rcl .arow .rcn{display:flex;align-items:center;gap:8px;min-width:0;background:none;border:0;color:var(--fg);cursor:pointer;padding:0;text-align:left;height:auto}
+#rcPage .rcl .arow .rcn span{font:600 14px Barlow,system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rcPage .rcl .arow .rci{width:24px;height:24px;object-fit:contain;flex:none;margin:0;border-radius:3px}
+#rcPage .rcl .arow .rt{display:flex;align-items:center;gap:6px}
+#rcPage .rcl .arow .prog{display:flex;align-items:center;gap:3px}#rcPage .rcl .arow .pip{width:11px;height:11px}#rcPage .rcl .arow .mbp{width:8px;height:8px;margin:0 6px 0 2px}
+#rcPage .rcl .arow .xl{font:700 10px Inter,sans-serif;letter-spacing:.12em;color:var(--mut)}#rcPage .rcl .arow .xl.xo{color:var(--acc)}
+#rcPage .rcl .arow .xx{width:14px;padding:0;border:0;background:none;color:var(--mut);cursor:pointer;font-size:16px;line-height:1;text-align:right}
+#rcPage .rcl .arow.ow2{cursor:default}#rcPage .rcl .arow.ow2 .asw{opacity:.3;cursor:default}
+#rcPage .rcl .arow.off .rcn span{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--fg) 40%,transparent)}
+#rcPage .rcl .arow.drag{opacity:.35}
+#rcPage .rcl .arow.ib::before,#rcPage .rcl .arow.ia::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--acc)}
+#rcPage .rcl .arow.ib::before{top:-3px}#rcPage .rcl .arow.ia::after{bottom:-3px}
+#rcPage #rcChips{border-top:1.5px dashed color-mix(in srgb,var(--fg) 20%,transparent);border-bottom:1.5px dashed color-mix(in srgb,var(--fg) 20%,transparent);padding:6px 0;margin-bottom:10px}
+#rcPage #rcChips:empty{border:0;padding:0;margin:0}
+#rcPage .rcl .rcs{margin:0 0 10px;padding:12px;border:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);border-radius:12px}
+#rcPage #rcSug{top:auto;bottom:calc(100% + 6px)}
+#rcPage #csH{background:none;border:0;box-shadow:none;padding:0;margin:0 0 6px}
+#rcPage #rcChips{max-height:none;overflow:visible}
+#ampPage .rcl .arow.blu,#ampPage .rcl .arow.mst{background:none;border-color:transparent}
+/* row separators so stacked items read apart */
+#rcPage .rcl .arow+.arow,#ampPage .rcl .arow+.arow{border-top:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}
 #ampPage .asm-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:2px 0 16px;padding:4px 8px 0;border:1px solid var(--line);border-bottom-color:color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:14px 14px 0 0;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(6px)}
 #ampPage .asm-pill{position:relative;display:inline-flex;align-items:center;gap:8px;font:700 14px Inter,system-ui,sans-serif;padding:8px 20px 11px 12px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--mut);cursor:pointer;transition:color .15s,background .15s}
 #ampPage .asm-pill:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 6%,transparent)}
@@ -2595,7 +2656,7 @@ header#side{position:fixed;left:0;right:0;top:0;bottom:auto;width:auto;height:56
 #setsPage .di.asm .dp .apic span.pm.pi{width:78px;height:78px}
 #setsPage .di.asm .dp .apic span.ps.pi{width:30px;height:30px}
 #setsPage .di.m .dp .apic span.pi{filter:grayscale(1) brightness(.8);opacity:.6}
-#ampPage .arow.own{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent)}
+#ampPage .arow.mst{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent)}
 #ampPage .arow.blu{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
 #ampPage .arow.mis{border-style:dashed}
 #ampPage .arow .ob{font:800 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:2px}
@@ -3952,6 +4013,24 @@ const rcChip=(n,q)=>{const c=el("div","","pc");rcLink(c,n);c.append(rcIcon(n),el
 const rcHead=(n,kind)=>kind==="item"?rcImg(PICS[n],"th"):rcIcon(n);
 function rcNode(k){const d=el("div","","cpN"),h=el("div","","cpH"+(k.inc?"":" ex"));h.append(rcHead(k.n,k.kind),el("strong",k.n),el("span","×"+rcFmt(k.q),"x"));if(k.owned)h.append(el("span","Owned","own"));h.append(el("span","","sp"),rcTg(k.n));d.append(h);
 if(k.inc){if(k.rows.length){const m=el("div","","cpM");m.append(...k.rows.map(([n,q])=>rcChip(n,q)));d.append(m)}k.kids.forEach(z=>d.append(rcNode(z)))}return d}
+let RCDR=null;
+function rcMove(a,b,after){const i=RC.indexOf(a);if(i<0||a===b)return;RC.splice(i,1);let k=RC.indexOf(b);if(k<0)k=RC.length;RC.splice(after?k+1:k,0,a);rcSave();rcDraw()}
+function rcRowS(p){const n=p.n,w=BY.get(n),g=w?get(w):null,own=!!(w&&has(w)),off=!own&&RCcur.done.includes(n);
+const r=el("div","","arow"+(own?" ow2":"")+(off?" off":""));r.dataset.tn=n;r.dataset.tq=1;r.draggable=true;
+const h=el("button","⋮⋮","arh");h.type="button";h.title="Drag to reorder";h.setAttribute("aria-label","Move: drag, or use the up and down arrow keys");
+h.onkeydown=e=>{if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;e.preventDefault();const i=RC.indexOf(n),t=RC[i+(e.key==="ArrowUp"?-1:1)];if(!t)return;rcMove(n,t,e.key==="ArrowDown");const x=[...document.querySelectorAll("#rcChips .arow")].find(z=>z.dataset.tn===n);x&&x.querySelector(".arh")?.focus()};
+const sw=el("button","","asw"+(own||off?"":" on"));sw.type="button";sw.setAttribute("role","checkbox");sw.setAttribute("aria-checked",String(!own&&!off));sw.setAttribute("aria-label","Count "+n);sw.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+if(own){sw.disabled=true;sw.title="Owned, so not counted"}else{sw.title=off?"Not counted: tick to include":"Counted: click to leave it out";sw.onclick=()=>rcMark(n)}
+const o=el("button","","rcn",()=>rcItem(p.owner));o.type="button";o.title="Open details";{const ps=p.kind==="item"?PICS[n]:rcSrc(n);if(ps)o.append(rcImg(ps,"rci"))}o.append(el("span",n));
+const rt=el("span","","rt");if(own)rt.append(el("span","OWNED","xl xo"));else{if(p.kind==="part")rt.append(el("span","PART","xl xm"));if(w&&!w.direct&&w.parts.length){const pr=el("span","","prog");pr.setAttribute("role","img");pr.setAttribute("aria-label",(g.m?"Main blueprint owned, ":"Main blueprint missing, ")+g.p.filter(v=>v>=1).length+" of "+g.p.length+" parts obtained, "+g.p.filter(v=>v>=2).length+" crafted");pr.append(el("i","","mbp"+(g.m?" on":"")),...g.p.map(v=>el("i","","pip p"+Math.min(2,v))));rt.append(pr)}}
+const x=el("button","×","xx",()=>rcToggle(n));x.type="button";x.setAttribute("aria-label","Remove "+n);
+r.append(h,sw,o,rt,x);
+r.ondragstart=e=>{if(e.target!==r)return;RCDR=n;e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",n)}catch{}setTimeout(()=>r.classList.add("drag"),0)};
+r.ondragend=()=>{RCDR=null;document.querySelectorAll("#rcChips .arow").forEach(z=>z.classList.remove("drag","ib","ia"))};
+r.ondragover=e=>{if(!RCDR||RCDR===n)return;e.preventDefault();const b=r.getBoundingClientRect(),af=e.clientY>b.top+b.height/2;r.classList.toggle("ia",af);r.classList.toggle("ib",!af)};
+r.ondragleave=()=>r.classList.remove("ia","ib");
+r.ondrop=e=>{if(!RCDR)return;e.preventDefault();const af=r.classList.contains("ia"),d=RCDR;RCDR=null;rcMove(d,n,af)};
+return r}
 function rcDraw(){rcPage();{let tb=$("rcTmp");if(RCtmp){if(!tb){tb=el("div","","tmpb");tb.id="rcTmp";$("rcPage").querySelector(".rch").after(tb)}const k=Object.entries(RCtmp.amt),t=el("div","","tt");t.append(el("b","Items that require "+RCtmp.res),el("small",k.length+" item"+(k.length===1?"":"s")+" · not saved. Use Save these items as a set to keep this list."),el("small",k.slice(0,5).map(([n,q])=>n+" "+q.toLocaleString("en-US")).join(" · ")+(k.length>5?" · +"+(k.length-5)+" more":"")));const cb=el("button","Close","",rcTempClose);cb.type="button";cb.disabled=false;tb.replaceChildren(el("em","TEMPORARY"),t,cb)}else if(tb)tb.remove()}{const k=RC.filter(n=>rcEnt(n));if(k.length!==RC.length){RC.length=0;RC.push(...k);rcSave()}}const{per,all,subs}=rcCalc();$("rcN").textContent=per.length;$("rcClear").disabled=!per.length;
 document.querySelectorAll("#rcPage .rctabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===rcTab));
 const ch=$("rcChips");const mkRow=p=>{const w=BY.get(p.n),g=w?get(w):null,dn=RCcur?rcDone(p.n):!!(w&&has(w)),own=!!(w&&has(w)),st=dn?"owned":g&&g.m?"bp":"",d=el("div","","rcc rcx"+(st?" "+st:"")+(RCcur?(dn?" dn":" td"):"")),x=el("button","×","xx",()=>rcToggle(p.n));d.dataset.tn=p.n;d.dataset.tq=1;x.disabled=false;x.setAttribute("aria-label","Remove "+p.n);
@@ -3960,9 +4039,10 @@ const lb=dn?["CRAFTED","xo"]:p.kind==="part"?["PART","xm"]:null;if(lb)d.append(e
 if(w&&!dn&&!w.direct&&w.parts.length){const pr=el("span","","prog");pr.setAttribute("role","img");pr.setAttribute("aria-label",(g.m?"Main blueprint owned, ":"Main blueprint missing, ")+g.p.filter(v=>v>=1).length+" of "+g.p.length+" parts obtained, "+g.p.filter(v=>v>=2).length+" crafted");const mb=el("i","","mbp"+(g.m?" on":""));pr.append(mb,...g.p.map(v=>el("i","","pip p"+Math.min(2,v))));d.append(pr)}
 if(RCcur){const k=el("button","","csk"+(dn?" on":""));k.type="button";k.innerHTML=dn?rcCK:"";k.setAttribute("role","checkbox");k.setAttribute("aria-checked",String(dn));k.setAttribute("aria-label","Crafted: "+p.n);k.title=own?"Owned, so counted as crafted":dn?"Crafted - click to undo":"Mark as crafted";if(own)k.disabled=true;k.onclick=()=>rcMark(p.n);d.append(k)}d.append(x);return d};
 const csL=s=>{const d=el("div","","csL");d.append(el("span",s),el("i"));return d};
-if(RCcur){const L=RC.map(n=>{const e=rcEnt(n);return e&&{n,kind:e.kind,owner:e.owner}}).filter(Boolean),pl=(x,y)=>(x.kind==="part")-(y.kind==="part"),td=L.filter(p=>!rcDone(p.n)).sort(pl),dn=L.filter(p=>rcDone(p.n)).sort(pl),rows=[];if(td.length)rows.push(csL("To craft · "+td.length));td.forEach(p=>rows.push(mkRow(p)));if(dn.length){rows.push(csL("Crafted · "+dn.length));dn.forEach(p=>rows.push(mkRow(p)))}ch.replaceChildren(...rows)}else ch.replaceChildren(...[...per].sort((x,y)=>(x.kind==="part")-(y.kind==="part")).map(mkRow));
+if(RCcur){ch.replaceChildren(...RC.map(n=>{const e=rcEnt(n);return e&&rcRowS({n,kind:e.kind,owner:e.owner})}).filter(Boolean))}
+else ch.replaceChildren(...[...per].sort((x,y)=>(x.kind==="part")-(y.kind==="part")).map(mkRow));
 rcSetUi();
-const out=$("rcOut");if(!per.length){out.replaceChildren(el("div",RCcur&&RC.length?"Everything in this set is crafted. Nothing left to gather.":"No items yet. Search above to add items.","rcempty"));return}
+const out=$("rcOut");if(!per.length){out.replaceChildren(el("div",RCcur&&RC.length?"Nothing is counted. Tick at least one item on the left.":"No items yet. Search above to add items.","rcempty"));return}
 if(rcTab==="all"){const g=el("div","","rcT");
 g.append(...subs.map(s=>{const t=el("div","","t sub"+(s.inc?"":" ex"));t.dataset.tn=s.n;t.dataset.tq=s.q;t.append(rcHead(s.n,s.kind==="item"?"item":"part"),el("span",s.n+" ×"+rcFmt(s.q),"nm"),rcTg(s.n));return t}));
 const rows=all.map(([n,q])=>({n,q,h:INV[n]}));rows.sort((a,b)=>((a.h!==undefined&&a.h>=a.q)-(b.h!==undefined&&b.h>=b.q))||((b.h===undefined?b.q:b.q-b.h)-(a.h===undefined?a.q:a.q-a.h)));
@@ -3989,11 +4069,7 @@ let sv=$("csSave");if(!sv){sv=el("button","＋ Save these items as a set","csSav
 const box=document.querySelector("#rcPage .rcl"),h3=box.querySelector("h3");let h=$("csH");if(h)h.remove();h3.style.display=RCcur?"none":"";$("rcClear").style.display=RCcur?"none":"";
 if(!RCcur){const sb=box.querySelector(".rcs");sb.hidden=false;return}
 const s=RCcur,st=rcStat(s);h=el("div","","");h.id="csH";
-const top=el("div","","csTop"),back=el("button","‹ All sets","csBack",()=>rcLeave()),sp=el("span","","sp"),dup=el("button","⧉","csIc",rcDup),del=el("button",rcDel?"Delete?":"🗑","csIc del"+(rcDel?" arm":""),rcRemove);back.type=dup.type=del.type="button";dup.title="Duplicate set";del.title="Remove from planner (the set stays in Sets)";top.append(back,sp,dup,del);
-const nm=el("div","","csName");if(rcRen){const i=el("input");i.type="text";i.value=s.name;i.maxLength=40;i.setAttribute("aria-label","Set name");let fin=0;const ok=()=>{if(fin)return;fin=1;const v=i.value.trim();if(v)s.name=v;rcRen=false;rcSaveSets();rcDraw()};i.onkeydown=e=>{if(e.key==="Enter")ok();else if(e.key==="Escape"){fin=1;rcRen=false;rcDraw()}};i.onblur=ok;nm.append(i);setTimeout(()=>{i.focus();i.select()},0)}else{const t=el("b",s.name),pen=el("button","✎","csPen",()=>{rcRen=true;rcDraw()});pen.type="button";pen.title="Rename set";t.onclick=()=>{rcRen=true;rcDraw()};nm.append(t,pen)}
-const pr=el("div","","csPr"),n=el("div","","csN");n.append(el("b",String(st.d)),el("small","/ "+st.t+" crafted"));const bar=el("div","","csBar"),f=el("i");f.style.width=(st.t?st.d/st.t*100:0)+"%";bar.append(f);pr.append(n,bar);
-const sub=el("div",st.t&&st.d===st.t?"All crafted. Nothing left to gather.":"Totals on the right count only the "+(st.t-st.d)+" remaining "+(st.t-st.d===1?"item":"items")+".","csSub");
-h.append(top,nm,pr,sub);h3.before(h)}
+h.append(csHdr(s,rcDraw,rcRemove));h3.before(h);{const rs=box.querySelector(".rcs");$("rcChips").after(rs)}}
 function rcSetRes(s,c){let r=c.get(s.id);if(r)return r;r=new Set();for(const n of s.items){if(rcIsDone(s,n))continue;const e=rcEnt(n);if(!e)continue;rcExpand(e.row,1,e.comp,new Set([n]),x=>r.add(x.toLowerCase()),new Map())}c.set(s.id,r);return r}
 function rcPanel(open){rcSetUi();let p=$("setPanel");if(!p){p=el("div","","spn");p.id="setPanel";p.hidden=true;document.body.append(p)}const show=open===undefined?p.hidden:open;p.hidden=!show;if(!show)return;
 const q=rcSq.trim().toLowerCase(),rc=new Map(),info=RCS.map(s=>({s,st:rcStat(s)}));
@@ -4529,7 +4605,7 @@ h.onkeydown=e=>{if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;e.preventDefaul
 const sw=el("button","","asw"+(a.off?"":" on"));sw.type="button";sw.setAttribute("role","checkbox");sw.setAttribute("aria-checked",String(!a.off));sw.setAttribute("aria-label","Count "+o.name);sw.title=a.off?"Not counted: tick to include":"Counted: click to leave it out";sw.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 sw.onclick=()=>{a.off=a.off?0:1;redraw()};
 const n=el("div","","an");n.append(o.title);if(o.small)n.append(o.small);if(o.st)n.append(o.st);
-const x=el("button","×","xx",()=>o.del(a));x.type="button";x.setAttribute("aria-label","Remove "+o.name);
+const x=el("button","×","xx",()=>{const c=AMPcur||ASMcur;rcAsk('Remove "'+o.name+'" from '+(c?'"'+c.name+'"':"your list")+"?","Remove",false,()=>o.del(a))});x.type="button";x.setAttribute("aria-label","Remove "+o.name);
 r.dataset.id=o.id;r.append(h,sw,o.pic,el("i","","arl"),n,x);
 r.ondragstart=e=>{if(e.target!==r){return}ARDR={a,L,o};e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",o.name)}catch{}setTimeout(()=>r.classList.add("drag"),0)};
 r.ondragend=()=>{ARDR=null;document.querySelectorAll("#ampPage .arow").forEach(z=>z.classList.remove("drag","ib","ia"))};
@@ -4537,6 +4613,11 @@ r.ondragover=e=>{if(!ARDR||ARDR.a===a||ARDR.o.kind!==o.kind)return;e.preventDefa
 r.ondragleave=()=>r.classList.remove("ia","ib");
 r.ondrop=e=>{if(!ARDR||ARDR.o.kind!==o.kind)return;e.preventDefault();const af=r.classList.contains("ia");const d=ARDR;ARDR=null;arMove(d.L,d.a,a,af);redraw()};
 return r}
+let CSREN=false;
+function csHdr(s,redraw,onDel){const d=el("div","","hdr2");const ren=()=>{CSREN=true;redraw()};
+if(CSREN){const i=el("input");i.type="text";i.value=s.name;i.maxLength=40;i.setAttribute("aria-label","Set name");let fin=0;const ok=()=>{if(fin)return;fin=1;const v=i.value.trim();if(v)s.name=v;CSREN=false;setsSave();redraw()};i.onkeydown=e=>{if(e.key==="Enter")ok();else if(e.key==="Escape"){fin=1;CSREN=false;redraw()}};i.onblur=ok;d.append(i);setTimeout(()=>{i.focus();i.select()},0)}
+else{const b=el("b",s.name);b.onclick=ren;const pen=el("button","✎","hpen",ren);pen.type="button";pen.title="Rename set";const del=el("button","🗑","hdel",onDel||(()=>rcAsk('Delete "'+s.name+'" from Sets and the Craft Planner? The items stay in your collection.',"Delete",false,()=>{setsRemove(s);AMPcur=ASMcur=null;CSREN=false;redraw()})));del.type="button";del.title="Delete set";d.append(b,pen,del)}
+return d}
 function arHead(L,o){const k=L.filter(a=>!a.off).length,b=el("button",k===L.length?"Count none":"Count all","arall");b.type="button";b.hidden=L.length<2;b.onclick=()=>{const v=k===L.length?1:0;L.forEach(a=>a.off=v);o.save();ampDraw()};return b}
 function ampDel(a){const L=ampList(),i=L.indexOf(a);if(i>=0)L.splice(i,1);ampSave();ampDraw()}
 function ampOpenSet(s){if(!Array.isArray(s.amps))s.amps=[];if(!Array.isArray(s.asm))s.asm=[];AMPcur=ASMcur=s;ASMT=asmKindOf(s)||"Amp";ampTab="all";go(-15)}
@@ -4638,8 +4719,8 @@ g.replaceChildren(...(tiles.length?tiles:[el("div",asSets().length?"No sets matc
 function ampDraw(){asUi();if($("asPanel")&&!$("asPanel").hidden)asPanel(true);if(asmHook())return;if(AMPcur&&!SETS.includes(AMPcur))AMPcur=ASMcur=null;
 const L=ampList(),c=ampCalc();ampSync();
 const hd=$("ampHd"),h3=$("ampH3");hd.replaceChildren();h3.style.display=AMPcur?"none":"";
-if(AMPcur){const top=el("div","","csTop"),back=el("button","‹ My list","csBack",()=>{AMPcur=ASMcur=null;ampDraw()});back.type="button";top.append(back);const nm=el("div","","csName");nm.append(el("b",AMPcur.name));hd.append(top,nm,el("div","Amps in this set are saved to it as you change them. It is also listed in Sets.","csSub"))}
-const rows=$("ampRows"),cnt=L.filter(a=>!a.off).length;{const sv=()=>ampSave();rows.replaceChildren(...(L.length?[...L.map(a=>{const sm=a.c.includes("X")?el("small","X means any part"):null,st=ampOwn(a.c),so=st?el("small",sLab[st],"ob "+st):null,t=el("b",ampTitle(a.c)),r=arRow(a,L,{kind:"Amp",id:a.c,name:ampTitle(a.c),save:sv,del:ampDel,title:t,small:sm,st:so,pic:ampBadge(a.c)});if(st)r.classList.add({x:"own",o:"blu",m:"mis"}[st]);return r})]:[el("div","No amps yet. Pick the parts below, or type a number like 147.","rcempty")]));$("ampN").dataset.e=L.length?"":"1";$("ampN").textContent=L.length?cnt+" of "+L.length+" counted":"empty";$("ampFoot").querySelector(".arall")?.remove();$("ampFoot").prepend(arHead(L,{save:sv}));const tt=$("ampTot");tt.hidden=!L.length;tt.replaceChildren(el("span","Counted"),el("b",cnt+(cnt===1?" amp":" amps")))}
+if(AMPcur)hd.append(csHdr(AMPcur,ampDraw));
+const rows=$("ampRows"),cnt=L.filter(a=>!a.off).length;{const sv=()=>ampSave();rows.replaceChildren(...(L.length?[...L.map(a=>{const sm=a.c.includes("X")?el("small","X means any part"):null,st=(ampOwn(a.c)||"").replace("x","o"),so=st?el("small",sLab[st],"ob "+st):null,t=el("b",ampTitle(a.c)),r=arRow(a,L,{kind:"Amp",id:a.c,name:ampTitle(a.c),save:sv,del:ampDel,title:t,small:sm,st:so,pic:ampBadge(a.c)});if(st)r.classList.add({x:"mst",o:"blu",m:"mis"}[st]);return r})]:[el("div","No amps yet. Pick the parts below, or type a number like 147.","rcempty")]));$("ampN").dataset.e=L.length?"":"1";$("ampN").textContent="";$("ampFoot").querySelector(".arall")?.remove();const tt=$("ampTot");tt.hidden=!L.length;tt.replaceChildren(el("span","Counted"),el("b",cnt+(cnt===1?" amp":" amps")))}
 $("ampSaveB").hidden=!!AMPcur||!L.length;
 document.querySelectorAll("#ampPage .rctabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===ampTab));
 const out=$("ampOut");
@@ -4704,16 +4785,16 @@ const body=el("div","","cpBody");if(p.own){const d=el("div","","cpN");d.append(e
 if(T.ac){const d=el("div","","cpN"),hh=el("div","","cpH");hh.append(el("strong","Putting it together"));d.append(hh);const m=el("div","","cpM");m.append(ampChip("Credits",T.ac*(p.ps[0]?p.ps[0].q:p.a.q)));d.append(m);body.append(d)}
 b.append(h,body);if(p.ps.length>1||T.ac)ampFoot(b,p.tot);return cpDeco(b,"asm"+t,c.per.length<2)}))}
 function asmLeft(t){const T=ASMD.T[t],L=asmList(),box=$("asmL");box.replaceChildren();
-if(ASMcur){const top=el("div","","csTop"),back=el("button","‹ My list","csBack",()=>{ASMcur=AMPcur=null;ampDraw()});back.type="button";top.append(back);const nm=el("div","","csName");nm.append(el("b",ASMcur.name));box.append(top,nm,el("div","Builds in this set are saved to it as you change them. It is also listed in Sets.","csSub"))}
-else{const h=el("h3","Your "+T.pl.toLowerCase()+" "),k=L.filter(a=>!a.off).length;const em=el("em",L.length?k+" of "+L.length+" counted":"empty");if(!L.length)em.dataset.e="1";h.append(em);box.append(h)}
+if(ASMcur)box.append(csHdr(ASMcur,ampDraw));
+else{box.append(el("h3","Your "+T.pl.toLowerCase()))}
 const rows=el("div","","arlist");if(!L.length)rows.append(el("div","No "+T.pl.toLowerCase()+" yet. Pick the parts below.","rcempty"));
-for(const a of L){const nms=a.p.filter(Boolean),ic=el("b",nms[0]||"","arlab"),nm=nms.join(" + "),st=asmOwn(a),so=st?el("small",sLab[st],"ob "+st):null,r=arRow(a,asmAllL(),{kind:a.t,same:z=>z.t===a.t,id:a.t+":"+asmKey(a),name:nm,save:asmSave,del:asmDel,title:el("b",nms.slice(1).join(" + ")),st:so,pic:ic});if(st)r.classList.add({x:"own",o:"blu",m:"mis"}[st]);rows.append(r)}
+for(const a of L){const nms=a.p.filter(Boolean),ic=el("b",nms[0]||"","arlab"),nm=nms.join(" + "),st=(asmOwn(a)||"").replace("x","o"),so=st?el("small",sLab[st],"ob "+st):null,r=arRow(a,asmAllL(),{kind:a.t,same:z=>z.t===a.t,id:a.t+":"+asmKey(a),name:nm,save:asmSave,del:asmDel,title:el("b",nms.slice(1).join(" + ")),st:so,pic:ic});if(st)r.classList.add({x:"mst",o:"blu",m:"mis"}[st]);rows.append(r)}
 box.append(rows);{const k=L.filter(a=>!a.off).length,tt=el("div","","ctot");tt.hidden=!L.length;tt.append(el("span","Counted"),el("b",k+" "+(k===1?ASMW[t]:ASMW[t]+"s")));box.append(tt)}
 const b=el("div","","bld"),sl=el("div","","sl");sl.style.gridTemplateColumns="repeat("+(T.sl.length===4?2:3)+",minmax(0,1fr))";
 if(!ASMB[t])ASMB[t]=T.sl.map(()=>"");
 T.sl.forEach((sn,i)=>{const l=el("label"),s=el("select");s.setAttribute("aria-label",sn);const o0=el("option","None");o0.value="";s.append(o0);for(const p of T.p.filter(p=>p[1]===i)){const o=el("option",p[0]);o.value=p[0];s.append(o)}s.value=ASMB[t][i];s.onchange=()=>{ASMB[t][i]=s.value;ad.disabled=!ASMB[t].some(Boolean)};l.append(sn,s);sl.append(l)});
 const pv=el("div","","pvr"),ad=el("button","Add "+ASMW[t],"add",asmAdd);ad.type="button";ad.disabled=!ASMB[t].some(Boolean);pv.append(ad);b.append(sl,pv);box.append(b);
-const ft=el("div","","jfoot");if(L.length>1){ft.append(arHead(L,{save:asmSave}))}
+const ft=el("div","","jfoot");
 if(!ASMcur&&L.length){const sv=el("button","＋ Save these "+(t==="KDrive"?"K-Drives":T.pl.toLowerCase())+" as a set","csSave",()=>{const s=setsMake(sUnique(ASMN[t]+" set"),null,t);s.asm=L.map(a=>({t:a.t,p:a.p.slice(),q:1,off:a.off?1:0}));s.as=t;setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?ASMW[t]:T.pl.toLowerCase()}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])});sv.type="button";ft.append(sv)}
 box.append(ft);
 const nt=el("div","","rcnote");nt.append(el("i","i"),el("span",(t==="Zaw"||t==="Kitgun"||t==="Moa"||t==="Hound"||t==="KDrive"?"Parts have no numbers, so pick them by name. ":"")+"Blueprints are single use and counted per part."));box.append(nt)}
