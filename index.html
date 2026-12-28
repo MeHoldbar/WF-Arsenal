@@ -2199,6 +2199,58 @@ header#side{position:fixed;left:0;right:0;top:0;bottom:auto;width:auto;height:56
 #setsPage .scard .ribbon.mst{background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--gold) 55%,#fff));letter-spacing:.14em;padding:4px 36px;box-shadow:0 2px 10px color-mix(in srgb,var(--gold) 45%,transparent)}
 #setsPage .scard.done:not(.mst){border-color:var(--acc);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 55%,transparent),0 10px 34px color-mix(in srgb,var(--acc) 20%,transparent);background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--acc) 22%,transparent),transparent 60%),var(--panel)}
 #setsPage .scard .ribbon:not(.mst){background:var(--acc)}
+
+#setsPage .pgh.dtl{display:block;padding:4px 4px 16px}
+#setsPage .dtin{display:flex;align-items:center;gap:18px}
+#setsPage .dbk{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--gold);display:grid;place-items:center;cursor:pointer}
+#setsPage .dbk:hover,#setsPage .dbk:focus-visible{background:color-mix(in srgb,var(--gold) 22%,transparent)}
+#setsPage .dsep{width:1px;height:48px;background:var(--line);flex:none}
+#setsPage .dmid{flex:1;min-width:0}
+#setsPage .dnr{display:flex;align-items:center;gap:12px;min-width:0}
+#setsPage .dnr .pgt{font-size:30px;overflow-wrap:anywhere}
+#setsPage .dic{width:42px;height:42px;flex:none;border-radius:12px;border:1px solid var(--line);background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}
+#setsPage .dic.sm{width:30px;height:30px;border-radius:8px}
+#setsPage .dic:hover,#setsPage .dic:focus-visible{color:var(--fg);border-color:var(--mut)}
+#setsPage .dprog{display:flex;align-items:center;gap:6px;margin-top:9px;min-height:8px}
+#setsPage .dseg{display:flex;gap:6px}
+#setsPage .dseg i{width:46px;height:6px;border-radius:9px;background:color-mix(in srgb,var(--line) 90%,transparent)}
+#setsPage .dseg i.f,#setsPage .dbar i{background:linear-gradient(90deg,var(--acc),var(--gold))}
+#setsPage .dbar{width:320px;max-width:100%;height:6px;border-radius:9px;background:color-mix(in srgb,var(--line) 90%,transparent);overflow:hidden}
+#setsPage .dbar i{display:block;height:100%}
+#setsPage .dct{margin-left:8px;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;color:var(--mut)}
+#setsPage .dacts{display:flex;align-items:center;gap:10px;flex:none}
+#setsPage .dacts .sBt.gold{display:flex;align-items:center;gap:8px}
+.skg,#fask .skg{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;margin:14px 0}
+.skt{display:grid;place-items:center;aspect-ratio:1;padding:4px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent);color:var(--mut);font:700 12px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+.skt:hover,.skt:focus-visible{color:var(--fg);border-color:var(--mut)}
+.skt.on{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.kic{display:grid;place-items:center;flex:none;border-radius:10px;overflow:hidden}
+.kic img{width:100%;height:100%;object-fit:contain}
+.skt .kic{color:inherit}
+#fask:has(.skg){width:min(580px,94vw)}
+#setsPage .sbld{border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px;margin:0 0 20px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+#setsPage .sbh{display:flex;align-items:center;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+#setsPage .sbh .kic{background:var(--bg);border:1px solid var(--line);color:var(--gold)}
+#setsPage .sbh b{display:block;font:700 15px Inter,system-ui,sans-serif;color:var(--fg)}
+#setsPage .sbh small{display:block;margin-top:2px;font:500 12.5px Inter,system-ui,sans-serif;color:var(--mut)}
+#setsPage .sbr.end{justify-content:flex-end}
+#setsPage .sbr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#setsPage .sbr .mut{flex:1}
+#setsPage .sbr input{height:40px;box-sizing:border-box;width:200px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:600 14px Inter,system-ui,sans-serif}
+#setsPage .sbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+#setsPage .sbs label{display:grid;gap:4px;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+#setsPage .sbs select{height:38px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:600 13px Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0}
+#setsPage .sbld .sbr+.sbs,#setsPage .sbld .sbs+.sbr{margin-top:12px}
+#setsPage .sBt:disabled{opacity:.45;cursor:default}
+
+.bpk .sbs{display:grid;gap:12px;margin:14px 0 4px}
+.bpk .sbs label{display:grid;gap:4px;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.bpk .sbs select{height:38px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:600 13px Inter,system-ui,sans-serif;text-transform:none;letter-spacing:0}
+.bpk .spkN.ok{color:var(--acc)}
+.bpk .go:disabled{opacity:.45;cursor:default}
+.bpk .spkB{gap:10px}
+#fask .skt{white-space:nowrap;padding:4px 2px;font-size:12.5px;aspect-ratio:1;height:auto}
+#fask .skt.on,.skt.on{border-color:var(--gold);color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);box-shadow:0 0 0 1px var(--gold) inset}
 #ampPage .tmpb{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:12px 16px;border:1px dashed rgba(95,214,196,.5);border-radius:12px;background:linear-gradient(90deg,rgba(95,214,196,.12),transparent)}
 #ampPage .tmpb .tt{flex:1;min-width:0}#ampPage .tmpb .tt b{display:block;font:700 15px Inter,sans-serif;color:#f2f5fb;letter-spacing:.03em}#ampPage .tmpb .tt small{display:block;color:#9fb0c9;font-size:12px;line-height:1.5}
 #ampPage .tmpb em{font-style:normal;font:700 10px Inter,sans-serif;letter-spacing:.2em;color:#5fd6c4;border:1px solid rgba(95,214,196,.5);border-radius:5px;padding:3px 8px;flex:none}
@@ -3543,11 +3595,11 @@ notesPage:{old:"section.nbHero",t:"Notes",i:"note"},
 alPage:{old:".alh",t:"Alarms",i:"bell",right:o=>o.querySelector(".alb")},
 synPage:{t:"Syndicates",i:"shield"},
 buyPage:{old:"h2.sH",t:"Buy List",i:"cart"},
-setsPage:{old:".shd",t:"Sets",i:"layers"},
+setsPage:{old:".shd:not(.dtl)",opt:1,t:"Sets",i:"layers"},
 ampPage:{old:".rch",t:"Assembly",i:"asm"}};
 function fix(pid){const pg=document.getElementById(pid);if(!pg||pg.querySelector(":scope>.pgh"))return;
 if(pid==="home"){const rp=pg.firstElementChild;if(!rp||!rp.classList.contains("rpage")||rp.querySelector(":scope>.pgh"))return;const r=typeof resPage!=="undefined"&&resPage,l=typeof relPage!=="undefined"&&relPage;if(!r&&!l)return;rp.querySelector(".rbar h2")?.remove();rp.prepend(head(r?"Resources":"Relics",r?"cube":"relic"));return}
-const c=CFG[pid];if(!c)return;let old=null,right=null;if(c.old){old=pg.querySelector(":scope>"+c.old);if(!old)return}
+const c=CFG[pid];if(!c)return;let old=null,right=null;if(c.old){old=pg.querySelector(":scope>"+c.old);if(!old&&!c.opt)return}
 const t=typeof c.t==="function"?c.t(old):c.t,i=typeof c.i==="function"?c.i(old):c.i;if(c.right&&old)right=c.right(old)||null;
 const h=head(t,i,right);pg.prepend(h);if(c.after&&old)c.after(old,h);old?.remove()}
 let busy=false;const ids=[...Object.keys(CFG),"home"];
@@ -3806,7 +3858,7 @@ let rcMiss=true;let rcTab="all";const rcPM=new Map();let rcPO=null;
 let SETS=[];const setsSave=()=>{try{localStorage.setItem("arsenalSets",JSON.stringify(SETS))}catch{}};
 try{SETS=(JSON.parse(localStorage.getItem("arsenalSets")||"[]")||[]).filter(s=>s&&typeof s.id==="string"&&Array.isArray(s.items)).map(s=>({id:s.id,name:String(s.name||"Set"),items:[...new Set(s.items.filter(n=>typeof n==="string"))],plan:!!s.plan,as:typeof s.as==="string"?s.as:"",done:Array.isArray(s.done)?s.done.filter(n=>typeof n==="string"):[],amps:(Array.isArray(s.amps)?s.amps:[]).filter(a=>a&&/^[1-7X]{3}$/.test(a.c)).map(a=>({c:a.c,q:Math.max(1,Math.min(99,+a.q||1))})),asm:(Array.isArray(s.asm)?s.asm:[]).filter(a=>a&&typeof a.t==="string"&&Array.isArray(a.p)).map(a=>({t:a.t,p:a.p.map(String),q:Math.max(1,Math.min(99,+a.q||1))}))})).map(s=>{if(!s.as)s.as=s.amps.length?"Amp":s.asm.length?s.asm[0].t:"";return s})}catch{}
 try{if(localStorage.getItem("arsenalSetsMig2")!=="1"){const old=JSON.parse(localStorage.getItem("arsenalRCsets")||"[]")||[];for(const o of old){if(!o||typeof o.id!=="string"||!Array.isArray(o.items))continue;const done=Array.isArray(o.done)?o.done.filter(n=>typeof n==="string"):[];const t=SETS.find(z=>z.id==="m"+o.id||z.id===o.id);if(t){t.id=o.id;t.plan=true;t.done=done}else SETS.push({id:o.id,name:String(o.name||"Set"),items:[...new Set(o.items.filter(n=>typeof n==="string"))],plan:true,done})}setsSave();localStorage.setItem("arsenalSetsMig2","1")}}catch{}
-let RCS=SETS.filter(s=>s.plan);
+let RCS=SETS.filter(s=>!(s.as||(s.amps||[]).length||(s.asm||[]).length));SETS.forEach(s=>{s.plan=RCS.includes(s)});
 let RCtmp=null,RCtmpBack=null;let RCcur=null,RCscr=RC,rcRen=false,rcSq="",rcSf="all",rcDel=0;try{const s=RCS.find(z=>z.id===localStorage.getItem("arsenalRCcur"));if(s){RCcur=s;RC=s.items.slice()}}catch{}
 const rcSave=()=>{if(RCtmp)return;try{if(RCcur){RCcur.items=RC.slice();rcSaveSets()}else localStorage.setItem("arsenalRC",JSON.stringify(RC));localStorage.setItem("arsenalRCx",JSON.stringify(RCX));localStorage.setItem("arsenalRCcur",RCcur?RCcur.id:"")}catch{}};
 const rcSaveSets=()=>{for(const s of RCS)if(!SETS.includes(s)){if(!s.done)s.done=[];SETS.push(s)}for(const t of SETS)t.plan=RCS.includes(t);setsSave()};
@@ -3924,8 +3976,8 @@ function rcOpenSet(s){if(RCtmp){RC=RCtmpBack||[];RCtmp=null}if(!RCcur){RCscr=RC;
 function rcLeave(){if(!RCcur)return;RC=RCscr||[];RCcur=null;rcRen=false;rcSave();rcDraw();rcPanel(true)}
 function rcNewSet(mv){let n=SETS.length+1,name="New set "+n;while(SETS.some(s=>s.name===name))name="New set "+(++n);const s={id:rcUid(),name,items:mv?RC.slice():[],done:[]};RCS.push(s);if(RCtmp){RC=RCtmpBack||[];RCtmp=null}else if(mv)RC=[];rcSaveSets();rcOpenSet(s);rcRen=true;rcDraw()}
 function rcDup(){if(!RCcur)return;let name=RCcur.name+" copy";while(SETS.some(s=>s.name===name))name+=" copy";const s={id:rcUid(),name,items:RCcur.items.slice(),done:RCcur.done.slice()};RCS.push(s);rcSaveSets();rcOpenSet(s)}
-function rcDoRemove(){const i=RCS.indexOf(RCcur);if(i>=0)RCS.splice(i,1);rcSaveSets();RCcur=null;rcDel=0;RC=RCscr||[];rcSave();rcDraw();rcPanel(true)}
-function rcRemove(){if(!RCcur)return;let d=document.getElementById("rcDelDlg");if(!d){d=document.createElement("dialog");d.id="rcDelDlg";d.innerHTML='<h3>Remove this set from the planner?</h3><p class="c"><b class="nm"></b><br>The set stays in Sets. Switch its Craft Planner toggle on there to bring it back.</p><div class="row"><button type="button" class="no">Cancel</button><button type="button" class="yes">Remove</button></div>';document.body.append(d);d.querySelector(".no").onclick=()=>d.close();d.querySelector(".yes").onclick=()=>{d.close();rcDoRemove()}}d.querySelector(".nm").textContent=(RCcur&&RCcur.name)||"";d.showModal();d.querySelector(".no").focus()}
+function rcDoRemove(){const i=RCS.indexOf(RCcur);if(i>=0)RCS.splice(i,1);{const j=SETS.indexOf(RCcur);if(j>=0)SETS.splice(j,1)}if(typeof setsOpen!=="undefined"&&RCcur&&setsOpen===RCcur.id)setsOpen=null;rcSaveSets();RCcur=null;rcDel=0;RC=RCscr||[];rcSave();rcDraw();rcPanel(true)}
+function rcRemove(){if(!RCcur)return;let d=document.getElementById("rcDelDlg");if(!d){d=document.createElement("dialog");d.id="rcDelDlg";d.innerHTML='<h3>Delete this set?</h3><p class="c"><b class="nm"></b><br>The set is deleted from Sets and the Craft Planner. The items stay in your collection.</p><div class="row"><button type="button" class="no">Cancel</button><button type="button" class="yes">Delete</button></div>';document.body.append(d);d.querySelector(".no").onclick=()=>d.close();d.querySelector(".yes").onclick=()=>{d.close();rcDoRemove()}}d.querySelector(".nm").textContent=(RCcur&&RCcur.name)||"";d.showModal();d.querySelector(".no").focus()}
 function rcMark(n){if(!RCcur)return;const i=RCcur.done.indexOf(n);if(i<0)RCcur.done.push(n);else RCcur.done.splice(i,1);rcSave();rcDraw()}
 function rcSetUi(){let b=$("csBtn");if(!b){b=el("button","","plb");b.id="csBtn";b.type="button";b.innerHTML='<span aria-hidden="true">☰</span><span>Sets</span><span class="c"></span>';b.onclick=()=>rcPanel();document.body.append(b);document.addEventListener("click",e=>{const p=$("setPanel");if(p&&!p.hidden&&!e.target.closest("#setPanel,#csBtn"))p.hidden=true});document.addEventListener("keydown",e=>{const p=$("setPanel");if(e.key==="Escape"&&p&&!p.hidden)p.hidden=true})}
 b.querySelector(".c").textContent=RCS.length;b.hidden=tab!==-6||browse;
@@ -4306,8 +4358,18 @@ const isAsm=s=>!!(s.as||(s.amps||[]).length||(s.asm||[]).length);
 const asmKindOf=s=>s.as&&s.as!=="*"?s.as:(s.amps||[]).length?"Amp":((s.asm||[])[0]||{}).t||"";
 function setsAdd(s,n){if(isAsm(s)||s.items.includes(n)||!BY.has(n))return;s.items.push(n);sSync(s);setsSave()}
 function setsDel(s,n){s.items=s.items.filter(x=>x!==n);if(s.done)s.done=s.done.filter(x=>x!==n);sSync(s);setsSave()}
-function setsRemove(s){if(s.plan)setsPlan(s,false);const i=SETS.indexOf(s);if(i>=0)SETS.splice(i,1);if(setsOpen===s.id)setsOpen=null;setsSave()}
-function setsMake(name,first){const s={id:sUid(),name:sUnique(name||"New set"),items:[],plan:false,done:[]};if(first)s.items.push(first);SETS.push(s);setsSave();return s}
+function setsRemove(s){if(RCS.includes(s)){s.plan=true;setsPlan(s,false)}const i=SETS.indexOf(s);if(i>=0)SETS.splice(i,1);if(setsOpen===s.id)setsOpen=null;setsSave()}
+const sKindIc=(k,sz)=>{const w=el("span","","kic");w.style.width=w.style.height=sz+"px";if(k==="Item")w.innerHTML='<svg viewBox="0 0 24 24" width="'+Math.round(sz*.7)+'" height="'+Math.round(sz*.7)+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>';else if(k==="Amp"){const im=document.createElement("img");im.alt="";im.src=ampPic("Propa Scaffold");w.append(im)}else w.append(asmPi((ASMP[{Zaw:"Mewan",Kitgun:"Shrewd",KDrive:"Arc Twelve"}[k]]||{p:ASMD.T[k].p[0]}).p[10],sz));return w};
+const SKINDS=[["Item","Items"],["Amp","Amps"],["Zaw","Zaws"],["Kitgun","Kitguns"],["Moa","Moas"],["Hound","Hounds"],["KDrive","K-Drives"]];
+function setsMake(name,first,kind){const b=!!kind&&kind!=="Item";const s={id:sUid(),name:sUnique(name||"New set"),items:[],plan:!b,done:[],as:b?kind:"",amps:[],asm:[]};if(first)s.items.push(first);SETS.push(s);if(!b&&typeof RCS!=="undefined"&&!RCS.includes(s))RCS.push(s);setsSave();return s}
+/* New set: the type is chosen first and cannot be changed later */
+function setsNew(cb){let kind="Item";const inp=el("input");inp.type="text";inp.maxLength=40;inp.placeholder="Set name";inp.setAttribute("aria-label","Set name");inp.className="sInp";inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("fask")?.querySelector("button.go")?.click()}};
+const row=el("div","","skg");row.setAttribute("role","group");row.setAttribute("aria-label","Set type");
+const pick=k=>{kind=k;[...row.children].forEach(b=>{const on=b.dataset.k===k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))})};
+for(const[k,l]of SKINDS){const b=el("button","","skt");b.type="button";b.dataset.k=k;b.append(el("span",l));b.onclick=()=>pick(k);row.append(b)}
+pick("Item");
+const nt=el("p","Pick what this set will hold. It cannot be changed later.","mut");
+window.arsBox("New set",[nt,row,inp],[["Cancel",""],["Create","go",()=>{const v=inp.value.trim()||(kind==="Item"?"New set":ASMN[kind]+" set");cb(v,kind)}]]);setTimeout(()=>inp.focus(),30)}
 function setsAsk(title,val,ok,cb){const inp=el("input");inp.type="text";inp.value=val;inp.maxLength=40;inp.placeholder="Set name";inp.setAttribute("aria-label","Set name");inp.className="sInp";inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("fask")?.querySelector("button.go")?.click()}};window.arsBox(title,[inp],[["Cancel",""],[ok,"go",()=>{const v=inp.value.trim();if(v)cb(v)}]]);setTimeout(()=>{inp.focus();inp.select()},30)}
 function setsRing(a,sz,x){x=x||[0,0];const c=sCnt(a)+x[0],n=a.length+x[1],p=n?c/n:0,d=n>0&&c===n,R=44,L=2*Math.PI*R,id="rg"+(setsRid++),t=c+"/"+n,fs=d?.34:({3:.3,4:.26,5:.215,6:.185,7:.16}[t.length]||.15);
 const w=el("div","","rg"+(d?" done":""));w.style.width=w.style.height=sz+"px";
@@ -4341,7 +4403,7 @@ d.append(hd,g);d.addEventListener("click",e=>{if(e.target===d)d.close()});d.addE
 function setsAsm(g,s){for(const x of s.asm||[]){const ps=x.p.filter(Boolean);g.append(sBuildTile(s,x,{st:asmOwn(x),cls:"amp asm",pic:sAsmPic(x,true),title:ps[0],sub:ps.slice(1).join(" · ")||ASMN[x.t],open:()=>setsParts(x,"s"),remove:()=>{s.asm=s.asm.filter(z=>z!==x)},rmLabel:"Remove this "+ASMW[x.t]+" from this set"}))}}
 function setsAmps(g,s){for(const x of s.amps||[])g.append(sBuildTile(s,x,{st:ampOwn(x.c),cls:"amp",pic:sAmpPic(x.c,true),title:x.c,sub:ampTitle(x.c).replace(/ \+ /g," · "),open:()=>setsParts(x,"a"),remove:()=>{s.amps=s.amps.filter(z=>z!==x)},rmLabel:"Remove amp "+x.c+" from this set"}))}
 function setsOver(pg){
-const nb=el("button","+ New set","sBt gold",()=>setsAsk("New set","","Create",v=>{const s=setsMake(v);setsOpen=s.id;render()}));
+const nb=el("button","+ New set","sBt gold",()=>setsNew((v,k)=>{const s=setsMake(v,null,k);setsOpen=s.id;render()}));
 setsHead(pg,"Your collection","Sets","Group the items you are working on, like frames from bosses or Zariman items.",[nb]);
 const g=el("div","","sgrid");
 for(const s of SETS){const a=sItems(s),bl=[...(s.amps||[]).map(x=>ampOwn(x.c)),...(s.asm||[]).map(asmOwn)].filter(Boolean),c=sCnt(a)+bl.filter(v=>v!=="m").length,tt=a.length+bl.length,d=tt>0&&c===tt,dm=d&&a.filter(n=>sStat(n)==="x").length+bl.filter(v=>v==="x").length===tt;
@@ -4349,30 +4411,59 @@ const cd=el("div","","scard"+(d?" done":"")+(dm?" mst":""));if(isAsm(s))cd.datas
 const open=()=>{setsOpen=s.id;setsShow();$("scroll").scrollTop=0};cd.onclick=open;cd.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
 if(d)cd.append(el("div",dm?"MASTERED":"COMPLETE","ribbon"+(dm?" mst":"")));
 const top=el("div","","top"),l=el("div","");l.append(el("div",s.name,"nm"),el("div",sCount(s,a),"mut"));top.append(l);if(!d&&tt)top.append(setsRing(a,60,[bl.filter(v=>v!=="m").length,bl.length]));cd.append(top);
-const st=el("div","","stack");if(!a.length&&!(s.amps||[]).length&&!(s.asm||[]).length)st.append(el("em",isAsm(s)?"Empty. Open it in Assembly to add builds.":"Empty. Right-click any item and choose Add to Set.","emp"));{const bs=[...(s.amps||[]).map(x=>({k:"a",x})),...(s.asm||[]).map(x=>({k:"w",x}))],all=[...a.map(n=>({n})),...bs],show=all.slice(0,6);
+const st=el("div","","stack");if(!a.length&&!(s.amps||[]).length&&!(s.asm||[]).length)st.append(el("em",isAsm(s)?"Empty. Open it to add builds.":"Empty. Right-click any item and choose Add to Set.","emp"));{const bs=[...(s.amps||[]).map(x=>({k:"a",x})),...(s.asm||[]).map(x=>({k:"w",x}))],all=[...a.map(n=>({n})),...bs],show=all.slice(0,6);
 for(const e of show){if(e.n){const sp=el("span","",sStat(e.n));sp.append(sImg(e.n));st.append(sp)}else st.append(sBuildSp(e))}
 if(all.length>6)st.append(el("em","+"+(all.length-6)))}cd.append(st);
 const bar=el("div","","bar"),i=el("i");i.style.width=(tt?c/tt*100:0)+"%";bar.append(i);cd.append(bar);g.append(cd)}
-const nw=el("div","","scard new");nw.tabIndex=0;nw.setAttribute("role","button");const nwo=()=>setsAsk("New set","","Create",v=>{const s=setsMake(v);setsOpen=s.id;render()});nw.onclick=nwo;nw.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();nwo()}};const ni=el("div","");ni.append(el("b","+"),"New set");nw.append(ni);g.append(...g.querySelectorAll(".scard[data-asm]"));g.append(nw);pg.append(g)}
+const nw=el("div","","scard new");nw.tabIndex=0;nw.setAttribute("role","button");const nwo=()=>setsNew((v,k)=>{const s=setsMake(v,null,k);setsOpen=s.id;render()});nw.onclick=nwo;nw.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();nwo()}};const ni=el("div","");ni.append(el("b","+"),"New set");nw.append(ni);g.append(...g.querySelectorAll(".scard[data-asm]"));g.append(nw);pg.append(g)}
+const sIc=(d,w)=>`<svg viewBox="0 0 24 24" width="${w||16}" height="${w||16}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+/* Add a build to a set: the same parts and rules as the Assembly page, one part at a time */
+function setsBuildPick(s,t){
+const T=t==="Amp"?null:ASMD.T[t],noun=t==="Amp"?"amp":ASMW[t];
+const d=el("dialog","","spk bpk");d.setAttribute("aria-label","Add "+noun);
+const ti=el("b","Add "+(t==="Amp"?"an amp":"a "+noun));ti.className="spkT";
+const note=el("p",t==="Amp"?"Pick the Prism, Scaffold and Brace. Any (X) means any part.":"Pick the parts, then add the "+noun+".","spkN");
+const grid=el("div","","sbs");const slots=T?T.sl:AMPK,b=slots.map(()=>t==="Amp"?"X":"");
+grid.style.gridTemplateColumns="repeat("+(slots.length===4?2:slots.length)+",minmax(0,1fr))";
+const ad=el("button","Add "+noun,"go");ad.type="button";
+const ok=()=>t==="Amp"?b.join("")!=="XXX":b.some(Boolean);
+const sels=slots.map((sn,i)=>{const l=el("label"),se=el("select");se.setAttribute("aria-label",sn);
+if(t==="Amp"){const o0=el("option","Any (X)");o0.value="X";se.append(o0);for(let k=1;k<=7;k++){const o=el("option",k+" · "+AMPD.n[k-1][i]);o.value=String(k);se.append(o)}}
+else{const o0=el("option","None");o0.value="";se.append(o0);for(const p of T.p.filter(p=>p[1]===i)){const o=el("option",p[0]);o.value=p[0];se.append(o)}}
+se.onchange=()=>{b[i]=se.value;ad.disabled=!ok()};l.append(sn,se);grid.append(l);return se});
+ad.disabled=true;
+ad.onclick=()=>{if(!ok())return;let lab;
+if(t==="Amp"){const c=b.join("");lab=c;if(!(s.amps||[]).some(z=>z.c===c)){(s.amps=s.amps||[]).push({c,q:1,off:0});s.as="Amp";setsSave()}else lab=c+" is already in this set"}
+else{const k=b.join("|");lab=b.filter(Boolean).join(" + ");if(!(s.asm||[]).some(z=>z.t===t&&z.p.join("|")===k)){(s.asm=s.asm||[]).push({t,p:b.slice(),q:1,off:0});s.as=t;setsSave()}else lab+=" is already in this set"}
+note.textContent="Added: "+lab;note.classList.add("ok");setsShow()};
+const row=el("div","","spkB"),done=el("button","Done","",()=>d.close());done.type="button";row.append(done,ad);
+d.append(ti,note,grid,row);d.addEventListener("close",()=>d.remove());document.body.append(d);d.showModal()}
 function setsDetail(pg,s){
-const a=sItems(s);
-const hd=el("div","","shd");const bk=el("button","‹ All sets","bk",()=>{setsOpen=null;setsShow();$("scroll").scrollTop=0});hd.append(bk);
-const row=el("div","","dh");const bl=[...(s.amps||[]).map(x=>ampOwn(x.c)),...(s.asm||[]).map(asmOwn)].filter(Boolean);if(a.length+bl.length)row.append(setsRing(a,88,[bl.filter(v=>v!=="m").length,bl.length]));row.append(el("div",s.name,"nm"));
-const tg=el("button","","tg2"+(s.plan?" on":""),()=>{setsPlan(s,!s.plan);setsShow()});tg.setAttribute("role","switch");tg.setAttribute("aria-checked",String(s.plan));tg.title="Show this set in the Craft Planner";tg.append("Craft Planner",el("span","","sw"));
-const rn=el("button","Rename","sBt",()=>setsAsk("Rename set",s.name,"Save",v=>{s.name=sUnique(v,s);setsSave();setsShow()}));
-const dl=el("button","Delete","sBt",()=>window.arsBox("Delete this set?",[el("p",`"${s.name}" will be deleted. The items stay in your collection.`)],[["Cancel",""],["Delete","go danger",()=>{setsRemove(s);setsShow()}]]));
-const nb=isAsm(s)?1:0;
-if(a.length){const op=el("button","Open in Craft Planner","sBt gold",()=>{setsPlan(s,true);go(-6);rcOpenSet(s)});op.type="button";row.append(op,tg)}
-if(nb){const oa=el("button","Open in Assembly","sBt gold",()=>{const t=asmKindOf(s)||"Amp";if(t==="Amp")ampOpenSet(s);else asmOpenSet(s,t)});oa.type="button";row.append(oa)}
-row.append(rn,dl);hd.append(row);pg.append(hd);
+const a=sItems(s),asm=isAsm(s),kind=asm?(asmKindOf(s)||""):"Item";
+const bl=[...(s.amps||[]).map(x=>ampOwn(x.c)||"m"),...(s.asm||[]).map(x=>asmOwn(x)||"m")];
+const sts=[...a.map(sStat),...bl],n=sts.length,c=sts.filter(v=>v!=="m").length;
+const hd=el("div","","pgh dtl"),in_=el("div","","dtin");
+const bk=el("button","","dbk",()=>{setsOpen=null;setsShow();$("scroll").scrollTop=0});bk.type="button";bk.title="All sets";bk.setAttribute("aria-label","Back to all sets");bk.innerHTML=sIc('<path d="M15 5l-7 7 7 7"/>',18);
+const mid=el("div","","dmid"),nr=el("div","","dnr");nr.append(el("span",s.name,"pgt"));
+const rn=el("button","","dic sm",()=>setsAsk("Rename set",s.name,"Save",v=>{s.name=sUnique(v,s);setsSave();setsShow()}));rn.type="button";rn.title="Rename";rn.setAttribute("aria-label","Rename set");rn.innerHTML=sIc('<path d="M4 20h4L19 9l-4-4L4 16z"/>',15);nr.append(rn);
+const pr=el("div","","dprog");
+if(!n)pr.append(el("span",asm?"No builds yet":"No items yet","mut"));
+else{if(n<=12){const sg=el("div","","dseg");sts.forEach(v=>sg.append(el("i","",v==="m"?"":"f")));pr.append(sg)}else{const bar=el("div","","dbar"),i=el("i");i.style.width=(c/n*100)+"%";bar.append(i);pr.append(bar)}pr.append(el("span",c+" / "+n+" OWNED","dct"))}
+mid.append(nr,pr);in_.append(bk,el("div","","dsep"),mid);
+const acts=el("div","","dacts");
+if(!asm&&a.length){const op=el("button","","sBt gold",()=>{go(-6);rcOpenSet(s)});op.type="button";op.innerHTML=sIc('<circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>')+"Open in Craft Planner";acts.append(op)}
+if(asm&&n){const oa=el("button","","sBt gold",()=>{const t=asmKindOf(s)||"Amp";if(t==="Amp")ampOpenSet(s);else asmOpenSet(s,t)});oa.type="button";oa.innerHTML=sIc('<path d="M4 20h4L19 9l-4-4L4 16z"/>')+"Open in Assembly";acts.append(oa)}
+const dl=el("button","","dic",()=>window.arsBox("Delete this set?",[el("p",`"${s.name}" will be deleted. The items stay in your collection.`)],[["Cancel",""],["Delete","go danger",()=>{setsRemove(s);setsShow()}]]));dl.type="button";dl.title="Delete set";dl.setAttribute("aria-label","Delete set");dl.innerHTML=sIc('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>');acts.append(dl);
+in_.append(acts);hd.append(in_);pg.append(hd);
+if(asm){if(!(kind&&kind!=="*")){const pk=el("div","","sbld"),row=el("div","","skg");pk.append(el("p","This set has no type yet. Pick one. It cannot be changed later.","mut"));for(const[k,l]of SKINDS.filter(x=>x[0]!=="Item")){const b=el("button","","skt");b.type="button";b.append(el("span",l));b.onclick=()=>{s.as=k;setsSave();setsShow()};row.append(b)}pk.append(row);pg.append(pk)}}
 const g=el("div","","dg");
 for(const n of a){const w=BY.get(n),k=sStat(n);const c=el("div","","di "+k);c.tabIndex=0;c.dataset.n=n;
 const x=el("button","","u",e=>{e.stopPropagation();window.arsBox("Remove this item?",[el("p",`"${sNm(n)}" will be removed from "${s.name}".`)],[["Cancel",""],["Remove","go danger",()=>{setsDel(s,n);setsShow()}]])});x.innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';x.title="Remove from this set";x.setAttribute("aria-label","Remove "+sNm(n)+" from this set");
 const dp=el("div","","dp");dp.append(sImg(n));const lb=el("div","","lb");lb.append(el("b",sNm(n)),el("small",sLab[k]));c.append(x,dp,lb);
 const info=()=>setsInfo(n);c.onclick=info;c.onkeydown=e=>{if(e.key==="Enter"&&e.target===c)info()};
 c.oncontextmenu=e=>{e.preventDefault();menu(w,e.clientX,e.clientY,c,info,"Sets")};g.append(c)}
-setsAmps(g,s);setsAsm(g,s);if(isAsm(s)){pg.append(g);return}const ad=el("div","","di add");ad.tabIndex=0;ad.setAttribute("role","button");const ao=()=>setsPick(s);ad.onclick=ao;ad.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ao()}};
-const di=el("div","","dp"),dd=el("div","","mut");dd.append(el("b","+"),"Add item");di.append(dd);ad.append(di);g.append(ad);pg.append(g)}
+setsAmps(g,s);setsAsm(g,s);if(isAsm(s)&&!(kind&&kind!=="*")){pg.append(g);return}const ad=el("div","","di add");ad.tabIndex=0;ad.setAttribute("role","button");const ao=asm?()=>setsBuildPick(s,kind):()=>setsPick(s);ad.onclick=ao;ad.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ao()}};
+const di=el("div","","dp"),dd=el("div","","mut");dd.append(el("b","+"),asm?"Add "+(kind==="Amp"?"amp":ASMW[kind]):"Add item");di.append(dd);ad.append(di);g.append(ad);pg.append(g)}
 function setsPick(s){
 const d=el("dialog","","spk");const t=el("b",`Add items to ${s.name}`);t.className="spkT";
 const q=el("input");q.type="search";q.placeholder="Search items";q.setAttribute("aria-label","Search items");q.autocomplete="off";q.spellcheck=false;q.className="sInp";
@@ -4474,7 +4565,7 @@ const sl=$("ampSl");AMPK.forEach((nm,k)=>{const l=el("label"),s=el("select");s.s
 const num=$("ampNum");num.oninput=()=>{const v=num.value.toUpperCase().replace(/[^1-7X]/g,"");if(num.value!==v)num.value=v;if(v.length===3){ampB=v.split("");ampSync(true)}else $("ampAddB").disabled=true};
 num.onkeydown=e=>{if(e.key==="Enter"&&!$("ampAddB").disabled)$("ampAddB").click()};
 $("ampAddB").onclick=()=>{const c=ampCode();if(c!=="XXX")ampAdd(c)};
-$("ampSaveB").onclick=()=>{const L=ampList();if(AMPcur||!L.length)return;const s=setsMake(sUnique("Amp set"));s.amps=L.map(a=>({c:a.c,q:1,off:a.off?1:0}));s.as="Amp";setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?"amp":"amps"}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])}}
+$("ampSaveB").onclick=()=>{const L=ampList();if(AMPcur||!L.length)return;const s=setsMake(sUnique("Amp set"),null,"Amp");s.amps=L.map(a=>({c:a.c,q:1,off:a.off?1:0}));s.as="Amp";setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?"amp":"amps"}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])}}
 function ampSync(skipNum){ampB.forEach((v,k)=>{$("ampS"+k).value=v});if(!skipNum)$("ampNum").value=ampCode();$("ampAddB").disabled=ampCode()==="XXX"}
 const ampBadge=(c,cls)=>el("span",c,"amp-badge"+(cls?" "+cls:""));
 function ampPartCell(t,k){const nm=ampNm(t,k),w=el("div","","c"),pc=ampPic(nm);w.append(pc?rcImg(pc):el("span"),el("b",AMPD.n[t-1][k]));{const r=AMPD.r[nm];asmTip(w,nm,[["Credits",r.c],...r.i.map(([q,n])=>[n,q])],AMPD.fx[t-1][k])}return w}
@@ -4523,7 +4614,7 @@ let asSq="";
 const asSets=()=>SETS.filter(isAsm);
 const asBuilds=s=>{const L=[];for(const a of s.amps||[])L.push({t:"Amp",q:a.q,st:ampOwn(a.c),img:()=>{const k=[0,1,2].find(k=>a.c[k]!=="X");return rcImg(ampPic(ampNm(+a.c[k],k)))},txt:ampTitle(a.c)});for(const a of s.asm||[]){const n=a.p.find(Boolean);if(n)L.push({t:a.t,q:a.q,st:asmOwn(a),img:()=>asmPi(ASMP[n].p[10],38),txt:a.p.filter(Boolean).join(" + ")})}return L};
 function asOpen(s){const t=asmKindOf(s)||"Amp";$("asPanel").hidden=true;if(t==="Amp")ampOpenSet(s);else asmOpenSet(s,t);ampDraw()}
-function asNew(){const s=setsMake("Assembly set");s.amps=[];s.asm=[];s.as="*";setsSave();$("asPanel").hidden=true;ampOpenSet(s);ampDraw()}
+function asNew(){const s=setsMake("Assembly set",null,"*");s.amps=[];s.asm=[];s.as="*";setsSave();$("asPanel").hidden=true;ampOpenSet(s);ampDraw()}
 function asUi(){let b=$("asBtn");if(!b){b=el("button","","plb");b.id="asBtn";b.type="button";b.innerHTML='<span aria-hidden="true">☰</span><span>Sets</span><span class="c"></span>';b.onclick=()=>asPanel();document.body.append(b);document.addEventListener("click",e=>{const p=$("asPanel");if(p&&!p.hidden&&!e.target.closest("#asPanel,#asBtn"))p.hidden=true});document.addEventListener("keydown",e=>{const p=$("asPanel");if(e.key==="Escape"&&p&&!p.hidden)p.hidden=true})}
 b.querySelector(".c").textContent=asSets().length;b.hidden=tab!==-15||browse}
 function asPanel(open){asUi();let p=$("asPanel");if(!p){p=el("div","","spn");p.id="asPanel";p.hidden=true;document.body.append(p)}const show=open===undefined?p.hidden:open;p.hidden=!show;if(!show)return;
@@ -4618,7 +4709,7 @@ if(!ASMB[t])ASMB[t]=T.sl.map(()=>"");
 T.sl.forEach((sn,i)=>{const l=el("label"),s=el("select");s.setAttribute("aria-label",sn);const o0=el("option","None");o0.value="";s.append(o0);for(const p of T.p.filter(p=>p[1]===i)){const o=el("option",p[0]);o.value=p[0];s.append(o)}s.value=ASMB[t][i];s.onchange=()=>{ASMB[t][i]=s.value;ad.disabled=!ASMB[t].some(Boolean)};l.append(sn,s);sl.append(l)});
 const pv=el("div","","pvr"),ad=el("button","Add "+ASMW[t],"add",asmAdd);ad.type="button";ad.disabled=!ASMB[t].some(Boolean);pv.append(ad);b.append(sl,pv);box.append(b);
 const ft=el("div","","jfoot");if(L.length>1){ft.append(arHead(L,{save:asmSave}))}
-if(!ASMcur&&L.length){const sv=el("button","＋ Save these "+(t==="KDrive"?"K-Drives":T.pl.toLowerCase())+" as a set","csSave",()=>{const s=setsMake(sUnique(ASMN[t]+" set"));s.asm=L.map(a=>({t:a.t,p:a.p.slice(),q:1,off:a.off?1:0}));s.as=t;setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?ASMW[t]:T.pl.toLowerCase()}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])});sv.type="button";ft.append(sv)}
+if(!ASMcur&&L.length){const sv=el("button","＋ Save these "+(t==="KDrive"?"K-Drives":T.pl.toLowerCase())+" as a set","csSave",()=>{const s=setsMake(sUnique(ASMN[t]+" set"),null,t);s.asm=L.map(a=>({t:a.t,p:a.p.slice(),q:1,off:a.off?1:0}));s.as=t;setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?ASMW[t]:T.pl.toLowerCase()}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])});sv.type="button";ft.append(sv)}
 box.append(ft);
 const nt=el("div","","rcnote");nt.append(el("i","i"),el("span",(t==="Zaw"||t==="Kitgun"||t==="Moa"||t==="Hound"||t==="KDrive"?"Parts have no numbers, so pick them by name. ":"")+"Blueprints are single use and counted per part."));box.append(nt)}
 function asmDraw(t){const c=asmCalc(t),out=$("ampOut");asmLeft(t);
