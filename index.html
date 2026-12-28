@@ -2622,6 +2622,10 @@ header#side{position:fixed;left:0;right:0;top:0;bottom:auto;width:auto;height:56
 #ampPage .rcl .arow.blu,#ampPage .rcl .arow.mst{background:none;border-color:transparent}
 /* row separators so stacked items read apart */
 #rcPage .rcl .arow+.arow,#ampPage .rcl .arow+.arow{border-top:1px solid color-mix(in srgb,var(--fg) 12%,transparent)}
+/* items left out of the count read clearly faded */
+#ampPage .rcl .arow.off,#rcPage .rcl .arow.off{opacity:.28;filter:grayscale(1)}
+#rcPage .rcl .arow.ow2{opacity:.28;filter:grayscale(1)}
+#rcPage .rcl .arow.ow2 .rcn span{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--fg) 40%,transparent)}
 #ampPage .asm-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:2px 0 16px;padding:4px 8px 0;border:1px solid var(--line);border-bottom-color:color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:14px 14px 0 0;background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(6px)}
 #ampPage .asm-pill{position:relative;display:inline-flex;align-items:center;gap:8px;font:700 14px Inter,system-ui,sans-serif;padding:8px 20px 11px 12px;border:0;border-radius:10px 10px 0 0;background:transparent;color:var(--mut);cursor:pointer;transition:color .15s,background .15s}
 #ampPage .asm-pill:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 6%,transparent)}
@@ -4593,7 +4597,7 @@ let AMPcur=null,ampTab="parts",ampMiss=true,ampB=["1","1","1"];
 const ampList=()=>AMPcur?AMPcur.amps:AMPSCR;
 const ampSave=()=>{if(AMPcur)setsSave();else try{localStorage.setItem("arsenalAmps",JSON.stringify(AMPSCR))}catch{}};
 const ampCode=()=>ampB.join("");
-function ampAdd(c){if(!asmFits("Amp"))return;const L=ampList(),a=L.find(z=>z.c===c);if(a){if(a.off){a.off=0;ampSave()}ampDraw();arFlash(a);return}L.push({c,q:1,off:0});ampSave();ampDraw()}
+function ampAdd(c){if(!asmFits("Amp"))return;const L=ampList(),a=L.find(z=>z.c===c);if(a){if(a.off){a.off=0;a.u=1;ampSave()}ampDraw();arFlash(a);return}L.push({c,q:1,off:0});ampSave();ampDraw()}
 /* shared by every Assembly list: tick = counted, drag or arrow keys = reorder */
 let ARDR=null,ARFL=null;
 function arFlash(a){ARFL=a;setTimeout(()=>{const r=document.querySelector("#ampPage .arow.flash");if(r){r.scrollIntoView({block:"nearest"});setTimeout(()=>{ARFL=null;r.classList.remove("flash")},1400)}},30)}
@@ -4603,7 +4607,7 @@ const redraw=()=>{o.save();ampDraw()};
 const h=el("button","⋮⋮","arh");h.type="button";h.setAttribute("aria-label","Move: drag, or use the up and down arrow keys");h.title="Drag to reorder";
 h.onkeydown=e=>{if(e.key!=="ArrowUp"&&e.key!=="ArrowDown")return;e.preventDefault();const S=o.same?L.filter(o.same):L,i=S.indexOf(a),t=S[i+(e.key==="ArrowUp"?-1:1)];if(!t)return;arMove(L,a,t,e.key==="ArrowDown");redraw();const n=[...document.querySelectorAll("#ampPage .arow")].find(x=>x.dataset.id===o.id);n&&n.querySelector(".arh")?.focus()};
 const sw=el("button","","asw"+(a.off?"":" on"));sw.type="button";sw.setAttribute("role","checkbox");sw.setAttribute("aria-checked",String(!a.off));sw.setAttribute("aria-label","Count "+o.name);sw.title=a.off?"Not counted: tick to include":"Counted: click to leave it out";sw.innerHTML='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.3l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-sw.onclick=()=>{a.off=a.off?0:1;redraw()};
+sw.onclick=()=>{a.u=1;a.off=a.off?0:1;redraw()};
 const n=el("div","","an");n.append(o.title);if(o.small)n.append(o.small);if(o.st)n.append(o.st);
 const x=el("button","×","xx",()=>{const c=AMPcur||ASMcur;rcAsk('Remove "'+o.name+'" from '+(c?'"'+c.name+'"':"your list")+"?","Remove",false,()=>o.del(a))});x.type="button";x.setAttribute("aria-label","Remove "+o.name);
 r.dataset.id=o.id;r.append(h,sw,o.pic,el("i","","arl"),n,x);
@@ -4651,7 +4655,7 @@ const sl=$("ampSl");AMPK.forEach((nm,k)=>{const l=el("label"),s=el("select");s.s
 const num=$("ampNum");num.oninput=()=>{const v=num.value.toUpperCase().replace(/[^1-7X]/g,"");if(num.value!==v)num.value=v;if(v.length===3){ampB=v.split("");ampSync(true)}else $("ampAddB").disabled=true};
 num.onkeydown=e=>{if(e.key==="Enter"&&!$("ampAddB").disabled)$("ampAddB").click()};
 $("ampAddB").onclick=()=>{const c=ampCode();if(c!=="XXX")ampAdd(c)};
-$("ampSaveB").onclick=()=>{const L=ampList();if(AMPcur||!L.length)return;const s=setsMake(sUnique("Amp set"),null,"Amp");s.amps=L.map(a=>({c:a.c,q:1,off:a.off?1:0}));s.as="Amp";setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?"amp":"amps"}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])}}
+$("ampSaveB").onclick=()=>{const L=ampList();if(AMPcur||!L.length)return;const s=setsMake(sUnique("Amp set"),null,"Amp");s.amps=L.map(a=>({c:a.c,q:1,off:a.off?1:0,u:a.u?1:0}));s.as="Amp";setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?"amp":"amps"}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])}}
 function ampSync(skipNum){ampB.forEach((v,k)=>{$("ampS"+k).value=v});if(!skipNum)$("ampNum").value=ampCode();$("ampAddB").disabled=ampCode()==="XXX"}
 const ampBadge=(c,cls)=>el("span",c,"amp-badge"+(cls?" "+cls:""));
 function ampPartCell(t,k){const nm=ampNm(t,k),w=el("div","","c"),pc=ampPic(nm);w.append(pc?rcImg(pc):el("span"),el("b",AMPD.n[t-1][k]));{const r=AMPD.r[nm];asmTip(w,nm,[["Credits",r.c],...r.i.map(([q,n])=>[n,q])],AMPD.fx[t-1][k])}return w}
@@ -4716,7 +4720,8 @@ const h=el("div","","csTt");h.append(el("b",s.name));if(cur)h.append(el("em","Op
 const th=el("div","","csTh");B.slice(0,4).forEach(b=>th.append(b.img()));if(B.length>4)th.append(el("span","+"+(B.length-4)));if(!B.length)th.append(el("span","empty","em0"));t.append(th);
 const pg=el("div","","csPg");if(ASMOWN&&B.length){const d=B.filter(b=>b.st==="o"||b.st==="x").length,bar=el("div","","csBar"),f=el("i");f.style.width=d/B.length*100+"%";bar.append(f);pg.append(el("b",d+" / "+B.length),el("span","built"),bar);if(d===B.length){t.classList.add("done");if(!cur)h.append(el("em","✓ Complete","csBg ok"))}}else pg.append(el("b",String(n)),el("span",n===1?"build":"builds"));t.append(pg);if(hit)t.append(el("div",hit,"csHit"));tiles.push(t)}
 g.replaceChildren(...(tiles.length?tiles:[el("div",asSets().length?"No sets match.":"No sets yet. Add some builds, then save them as a set.","csNone")]))}
-function ampDraw(){asUi();if($("asPanel")&&!$("asPanel").hidden)asPanel(true);if(asmHook())return;if(AMPcur&&!SETS.includes(AMPcur))AMPcur=ASMcur=null;
+function arAuto(){try{const f=s=>/^[ox]$/.test(s||"")?1:0;ampList().forEach(a=>{if(!a.u)a.off=f(ampOwn(a.c))});asmAllL().forEach(a=>{if(!a.u)a.off=f(asmOwn(a))})}catch(e){}}
+function ampDraw(){arAuto();asUi();if($("asPanel")&&!$("asPanel").hidden)asPanel(true);if(asmHook())return;if(AMPcur&&!SETS.includes(AMPcur))AMPcur=ASMcur=null;
 const L=ampList(),c=ampCalc();ampSync();
 const hd=$("ampHd"),h3=$("ampH3");hd.replaceChildren();h3.style.display=AMPcur?"none":"";
 if(AMPcur)hd.append(csHdr(AMPcur,ampDraw));
@@ -4761,7 +4766,7 @@ const asmSrcS=p=>p[4]<0?p[7]:ASMD.V[p[4]].n+" · "+asmRank(p);
 /* a set that holds one kind of build accepts only that kind; an empty one takes the first kind you add */
 const asmLock=()=>ASMcur&&ASMcur.as&&ASMcur.as!=="*"?ASMcur.as:"";
 function asmFits(t){if(!ASMcur)return true;const l=asmLock();if(l&&l!==t)return false;if(!l){ASMcur.as=t;setsSave()}return true}
-function asmAdd(){if(!asmFits(ASMT))return;const p=(ASMB[ASMT]||[]).slice();if(!p.some(Boolean))return;const a0={t:ASMT,p,q:1,off:0},k=asmKey(a0),L=asmAllL(),a=L.find(z=>z.t===ASMT&&asmKey(z)===k);if(a){if(a.off){a.off=0;asmSave()}ampDraw();arFlash(a);return}L.push(a0);asmSave();ampDraw()}
+function asmAdd(){if(!asmFits(ASMT))return;const p=(ASMB[ASMT]||[]).slice();if(!p.some(Boolean))return;const a0={t:ASMT,p,q:1,off:0},k=asmKey(a0),L=asmAllL(),a=L.find(z=>z.t===ASMT&&asmKey(z)===k);if(a){if(a.off){a.off=0;a.u=1;asmSave()}ampDraw();arFlash(a);return}L.push(a0);asmSave();ampDraw()}
 function asmDel(a){const L=asmAllL(),i=L.indexOf(a);if(i>=0)L.splice(i,1);asmSave();ampDraw()}
 function asmOpenSet(s,t){if(!Array.isArray(s.asm))s.asm=[];if(!Array.isArray(s.amps))s.amps=[];ASMcur=AMPcur=s;ASMT=asmKindOf(s)||t||"Amp";ampTab="all";go(-15)}
 function asmCalc(t){const T=ASMD.T[t],L=asmList(),per=[],tot=new Map(),parts=new Map(),add=(m,n,q)=>m.set(n,(m.get(n)||0)+q);
@@ -4795,7 +4800,7 @@ if(!ASMB[t])ASMB[t]=T.sl.map(()=>"");
 T.sl.forEach((sn,i)=>{const l=el("label"),s=el("select");s.setAttribute("aria-label",sn);const o0=el("option","None");o0.value="";s.append(o0);for(const p of T.p.filter(p=>p[1]===i)){const o=el("option",p[0]);o.value=p[0];s.append(o)}s.value=ASMB[t][i];s.onchange=()=>{ASMB[t][i]=s.value;ad.disabled=!ASMB[t].some(Boolean)};l.append(sn,s);sl.append(l)});
 const pv=el("div","","pvr"),ad=el("button","Add "+ASMW[t],"add",asmAdd);ad.type="button";ad.disabled=!ASMB[t].some(Boolean);pv.append(ad);b.append(sl,pv);box.append(b);
 const ft=el("div","","jfoot");
-if(!ASMcur&&L.length){const sv=el("button","＋ Save these "+(t==="KDrive"?"K-Drives":T.pl.toLowerCase())+" as a set","csSave",()=>{const s=setsMake(sUnique(ASMN[t]+" set"),null,t);s.asm=L.map(a=>({t:a.t,p:a.p.slice(),q:1,off:a.off?1:0}));s.as=t;setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?ASMW[t]:T.pl.toLowerCase()}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])});sv.type="button";ft.append(sv)}
+if(!ASMcur&&L.length){const sv=el("button","＋ Save these "+(t==="KDrive"?"K-Drives":T.pl.toLowerCase())+" as a set","csSave",()=>{const s=setsMake(sUnique(ASMN[t]+" set"),null,t);s.asm=L.map(a=>({t:a.t,p:a.p.slice(),q:1,off:a.off?1:0,u:a.u?1:0}));s.as=t;setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?ASMW[t]:T.pl.toLowerCase()}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])});sv.type="button";ft.append(sv)}
 box.append(ft);
 const nt=el("div","","rcnote");nt.append(el("i","i"),el("span",(t==="Zaw"||t==="Kitgun"||t==="Moa"||t==="Hound"||t==="KDrive"?"Parts have no numbers, so pick them by name. ":"")+"Blueprints are single use and counted per part."));box.append(nt)}
 function asmDraw(t){const c=asmCalc(t),out=$("ampOut");asmLeft(t);
