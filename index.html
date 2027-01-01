@@ -2073,6 +2073,8 @@ header#side{position:fixed;left:0;right:0;top:0;bottom:auto;width:auto;height:56
 /* align the page header to the same spot on every page */
 #wheelPage>.pgh,#sellPage>.pgh,#buyPage>.pgh,#setsPage>.pgh{margin:6px 4px 18px}
 #dyPage>.pgh,#rcPage>.pgh,#alPage>.pgh,#ampPage>.pgh{margin-top:-2px}
+
+#sellPage .sNote:empty,#buyPage .sNote:empty{display:none}
 #setsPage{max-width:1528px;margin:0 auto;width:100%}#setsPage[hidden]{display:none}
 #setsPage .mut{color:var(--mut);font-size:13px}
 #setsPage .shd{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:20px 26px;margin-bottom:20px;background:radial-gradient(60% 140% at 100% 0,color-mix(in srgb,var(--gold) 16%,transparent),transparent 70%),color-mix(in srgb,var(--panel) 94%,var(--acc))}
@@ -2412,7 +2414,7 @@ header#side{position:fixed;left:0;right:0;top:0;bottom:auto;width:auto;height:56
 #ampPage .bld .pvr{display:flex;justify-content:flex-end;margin-top:11px}
 #ampPage .bld button.add{padding:8px 18px;border-radius:999px;border:0;background:var(--gold);color:#16120a;font:700 13px Inter,sans-serif;cursor:pointer}
 #ampPage .bld button.add:disabled{opacity:.4;cursor:default}
-#ampPage .csSave{width:100%;margin-top:12px;padding:10px;border-radius:11px;border:1px dashed var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent);color:var(--gold);font-weight:600;cursor:pointer}
+
 #ampPage .csSave[hidden]{display:none}
 #ampPage .csTop{display:flex;margin-bottom:8px}
 #ampPage .csBack{background:none;border:0;color:var(--acc);cursor:pointer;font-size:13px;padding:0}
@@ -2575,9 +2577,7 @@ header#side{position:fixed;left:0;right:0;top:0;bottom:auto;width:auto;height:56
 #ampPage .rcl .bld .pvr{margin-top:10px}
 #ampPage .rcl .jfoot{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px}
 #ampPage .rcl .jfoot .arall{border:0;background:none;color:var(--mut);font:600 11.5px Inter,sans-serif;cursor:pointer;padding:0}
-#ampPage .rcl .jfoot .arall:hover,#ampPage .rcl .jfoot .csSave:hover{color:var(--fg);text-decoration:underline;background:none}
-#ampPage .rcl .jfoot .arall:not([hidden]):has(+.csSave:not([hidden]))::after{content:" ·";margin:0 6px 0 6px;color:var(--mut)}
-#ampPage .rcl .jfoot .csSave{display:inline;width:auto;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--mut);font:600 11.5px Inter,sans-serif;cursor:pointer}
+#ampPage .rcl .jfoot .arall:hover{color:var(--fg);text-decoration:underline;background:none}
 #ampPage .rcl .rcnote{display:none}
 /* set header shared by Assembly and Craft Planner */
 .hdr2{display:flex;justify-content:center;align-items:center;gap:8px;margin:2px 0 12px}
@@ -3855,7 +3855,7 @@ const keys=pkeys(w);
 let warnO=false,warnR=false;
 const kind=tradeKind(w),tiles=keys.map(k=>{let nm=pxName(w,k),q=nm&&partPrice(nm);if(!q&&tradeOf(w,k)&&!(k==='bp'&&w.direct)){nm=pxCands(w,k)[0];q=nm&&{bad:true,lvl:2,v:0}}if(!q){if(kind==='part'&&!tradeOf(w,k)&&!(k==='bp'&&w.direct)){const t=el('span','','tno');t.innerHTML=NOTRADE;t.title="Can't be traded";t.setAttribute('aria-label',"Can't be traded");return t}return null}if(q.bad)warnR=true;else if(q.lvl)warnO=true;const t=el("span","","ptag"+(q.bad?" bad":""));t.innerHTML=val(q);link(t,nm);t.setAttribute("aria-label","Price: "+(q.bad?"no reliable price":PX.f((q.lo+q.hi)/2)+" platinum"));return t});
 const setN=w.n+" Set",sq=PX.q("prices.json",setN),rest=[];
-if(sq&&!sq.bad){if(sq.lvl)warnO=true;const d=el("div","","pset"),a=el("a","","pp");a.href=marketUrl(setN);a.target="_blank";a.rel="noopener";a.title="Open on warframe.market";a.innerHTML=`<span>Set Price</span><b>${sq.lvl?PX.badge(sq):plIcon(22)}${PX.f((sq.lo+sq.hi)/2)}</b>`;d.append(a);if(keys.length>1){const ex=keys.filter(k=>!(k==='bp'&&w.direct)&&!tradeOf(w,k)),n=el('div','','pn');n.innerHTML=`Includes <b>${keys.length-ex.length} of ${keys.length}</b> items`+(ex.length?`<em>Not included: ${ex.map(k=>k==='bp'?'Main blueprint':w.parts[k]).join(', ')}</em>`:'');d.append(n)}rest.push(d)}
+if(sq&&!sq.bad){if(sq.lvl)warnO=true;const d=el("div","","pset"),a=el("a","","pp");a.href=marketUrl(setN);a.target="_blank";a.rel="noopener";a.title="Open on warframe.market";a.innerHTML=`<span>Set Price</span><b>${sq.lvl?PX.badge(sq):plIcon(22)}${PX.f((sq.lo+sq.hi)/2)}</b>`;d.append(a);if(keys.length>1){const ex=keys.filter(k=>!(k==='bp'&&w.direct)&&!tradeOf(w,k)),n=el('div','','pn');if(ex.length){n.innerHTML=`<em>Not included: ${ex.map(k=>k==='bp'?'Main blueprint':w.parts[k]).join(', ')}</em>`;d.append(n)}}rest.push(d)}
 else if(sq&&sq.bad)warnR=true;
 if(!tiles.some(Boolean)&&!rest.length)return null;
 if(warnO||warnR){const n=el("div","","pnote"),i=el("i","!",warnR&&!warnO?"rr":""),sp=el("span","");const o='<b class="o">Orange</b> means few recent sales, so the number is an estimate.',r='<b class="r">Red</b> means no reliable price was found.';sp.innerHTML=(warnO&&warnR?"Some prices here are rough. ":"")+(warnO?o:"")+(warnO&&warnR?" ":"")+(warnR?r:"");n.append(i,sp);rest.push(n)}
@@ -4450,7 +4450,7 @@ const mk=(lab,opts,get,set)=>{const g=el("div","","sSeg");g.append(el("span",lab
 if(!ctl.dataset.on){ctl.dataset.on=1;ctl.append(mk("Parts",[[0,"Safe only"],[1,"All parts"]],()=>sellAll?1:0,v=>{sellAll=v==1;try{localStorage.setItem("arsenalSellAll",sellAll?"1":"0")}catch{}}),el("span","","sAge"))}
 if(hp&&!ctl.dataset.hp){ctl.dataset.hp=1;const age=ctl.querySelector(".sAge");age.before(mk("Sort",[["name","Name"],["plat","Platinum"],["duc","Ducats"]],()=>sellSort,v=>sellSort=v),mk("Value",[[0,"Total"],[1,"Each"]],()=>sortEach?1:0,setEach),hdBox(sellHd,sellDraw))}
 for(const g of ctl.querySelectorAll(".sSeg"))for(const b of g.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.v)===String(g.get()));ctl.querySelector(".sAge").textContent=hp&&PF().updated?"Prices updated "+ago(PF().updated):""
-const n2=$("sNote2");n2.hidden=!hp;if(hp){const tr=all.filter(r=>r.bn>0&&r.q),L1=tr.some(r=>r.q.lvl==1),L2=tr.some(r=>r.q.bad);n2.innerHTML="Platinum counts blueprints only. Crafted parts only count for ducats."+hdNote(all,sellHd)+(L1?" <b class=\"uo\">Orange !</b> means sales vary a lot, so the number is an estimate.":"")+(L2?" <b class=\"ur\">Red ?</b> means we have no reliable price, so that part is not counted in the total.":"")}
+const n2=$("sNote2");n2.hidden=true;
 const mn=hp?all.filter(r=>!hdOf(r,sellHd)):all;$("sTotN").textContent=mn.reduce((a,r)=>a+r.d,0).toLocaleString("en-US");$("sPartsN").textContent=mn.reduce((a,r)=>a+r.n,0).toLocaleString("en-US");
 const c=1;pg.dataset.c=c;body.replaceChildren();
 if(!all.length){const m=el("div","","sEmpty");m.append(el("b",all.any?"Nothing to sell right now":"No part counts yet"),el("p",all.any?"Every prime part you have is still needed.":"Import your game inventory so this page can see how many parts you have."));if(!all.any){const b=el("button","Import inventory","go",()=>$("impBtn").click());b.disabled=false;m.append(b)}body.append(m)}
@@ -4490,7 +4490,7 @@ let cn=false;try{cn=localStorage.getItem("arsenalCnt2")==="1"}catch{}const re=$(
 window.platSafeDraw?.();const ctl=$("sFl"),fi=platRng?[...platRng.querySelectorAll("input")].indexOf(document.activeElement):-1;ctl.replaceChildren();
 const mk=(lab,opts,get,set)=>{const g=el("div","","sSeg");g.append(el("span",lab));const bx=el("div","","bfb");g.append(bx);for(const[v,t]of opts){const b=el("button",t,"",()=>{set(v);platDraw()});b.type="button";b.setAttribute("aria-pressed",String(v)===String(get()));bx.append(b)}return g};
 ctl.append(mk("Parts",[[0,"Safe only"],[1,"All parts"]],()=>platAll?1:0,v=>{platAll=v==1;try{localStorage.setItem("arsenalPlatAll",platAll?"1":"0")}catch{}}),mk("Prime parts",[[0,"Excluded"],[1,"Included"]],()=>platPrime?1:0,v=>{platPrime=v==1;try{localStorage.setItem("arsenalPlatPrime",platPrime?"1":"0")}catch{}}),mk("Sort",[["name","Name"],["plat","Platinum"]],()=>platSort,v=>platSort=v),mk("Value",[[0,"Total"],[1,"Each"]],()=>sortEach?1:0,setEach),platRng||=hdBox(platHd,platDraw),el("span",hp&&PF().updated?"Prices updated "+ago(PF().updated):"","sAge"));if(fi>=0){const n=platRng.querySelectorAll("input")[fi];n.focus();n.setSelectionRange(n.value.length,n.value.length)}
-$("sNote2").innerHTML=hp?"Prices are what sellers ask right now, rounded up. Warframe parts count blueprints only, because crafted ones cannot be traded. Main blueprints are listed with the parts."+hdNote(all,platHd)+(all.some(r=>r.q?.lvl==1&&!r.q.bad)?" <b class=\"uo\">Orange !</b> means sales vary a lot, so the number is an estimate.":"")+(all.some(r=>r.q?.bad)?" <b class=\"ur\">Red ?</b> means we have no reliable price, so that part is not counted in the total.":""):"Prices are not available right now.";
+$("sNote2").innerHTML=hp?"":"Prices are not available right now.";
 {const t=PX.sum(all.filter(r=>r.bn>0&&!(hp&&hdOf(r,platHd))).map(r=>({q:r.q,n:r.bn})));$("sTotN").innerHTML=hp?PX.calc(t):"—"}$("sPartsN").textContent=(hp?all.filter(r=>!hdOf(r,platHd)):all).reduce((a,r)=>a+r.n,0).toLocaleString("en-US");
 body.replaceChildren();
 if(!imp){const m=el("div","","sEmpty");m.append(el("b","No part counts yet"),el("p","Import your game inventory so this page can see how many parts you have."));const b=el("button","Import inventory","go",()=>$("impBtn").click());b.disabled=false;m.append(b);body.append(m)}
@@ -4556,7 +4556,7 @@ const pt=el("span","","bPts");
 if(r.full||r.self){pt.append(el("span",r.self?"Whole item":"Full set","bFull"));if(r.full)pt.append(el("small",r.parts.length+" parts, you have none of them"))}
 else for(const p of r.parts){const c=el("span","","bChip"+(p.v?" own":""));if(p.img){const g=el("img","");g.src=p.img;g.alt="";c.append(g)}c.append(el("b",p.label));if(p.v){const k=el("span","✓","bOk");k.title=p.v===1?"Blueprint owned":"Owned";c.append(k)}else{const pr=el("span","","bPr");pr.innerHTML=PI+PX.f(p.q.v);c.append(pr)};c.title=p.v?(p.v===1?"Blueprint owned":"Owned"):PX.tip(p.q);pt.append(c)}
 const pc=el("span","","pc bTot");pc.innerHTML=PI+PX.f(r.tot);row.append(cb,nm,pt,pc);l.append(row)}body.append(l)}
-$("bNote").textContent=hp?"Prices are what sellers ask right now, rounded up. Only the parts you are missing are counted. Parts you already own are greyed out."+(hdOn(buyHd)?" The price filter shows only items whose total is inside the range.":""):""}
+$("bNote").textContent=""}
 window.buyShow=buyShow;window.buyDraw=buyDraw;window.buyRows=buyRows;window.buySelSet=buySel;
 window.platShow=platShow;window.PLI=PI;
 
@@ -4791,7 +4791,7 @@ const sl=$("ampSl");AMPK.forEach((nm,k)=>{const l=el("label"),s=el("select");s.s
 const num=$("ampNum");num.oninput=()=>{const v=num.value.toUpperCase().replace(/[^1-7X]/g,"");if(num.value!==v)num.value=v;if(v.length===3){ampB=v.split("");ampSync(true)}else $("ampAddB").disabled=true};
 num.onkeydown=e=>{if(e.key==="Enter"&&!$("ampAddB").disabled)$("ampAddB").click()};
 $("ampAddB").onclick=()=>{const c=ampCode();if(c!=="XXX")ampAdd(c)};
-$("ampSaveB").onclick=()=>{const L=ampList();if(AMPcur||!L.length)return;const s=setsMake(sUnique("Amp set"),null,"Amp");s.amps=L.map(a=>({c:a.c,q:1,off:a.off?1:0,u:a.u?1:0}));s.as="Amp";setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?"amp":"amps"}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])}}
+$("ampSaveB").onclick=()=>{const L=ampList();if(AMPcur||!L.length)return;const s=setsMake(sUnique("Amp set"),null,"Amp");s.amps=L.map(a=>({c:a.c,q:1,off:a.off?1:0,u:a.u?1:0}));s.as="Amp";setsSave();asUi();asMark("Amp");window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?"amp":"amps"}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])}}
 function ampSync(skipNum){ampB.forEach((v,k)=>{$("ampS"+k).value=v});if(!skipNum)$("ampNum").value=ampCode();$("ampAddB").disabled=ampCode()==="XXX"}
 const ampBadge=(c,cls)=>el("span",c,"amp-badge"+(cls?" "+cls:""));
 function ampPartCell(t,k){const nm=ampNm(t,k),w=el("div","","c"),pc=ampPic(nm);w.append(pc?rcImg(pc):el("span"),el("b",AMPD.n[t-1][k]));{const r=AMPD.r[nm];asmTip(w,nm,[["Credits",r.c],...r.i.map(([q,n])=>[n,q])],AMPD.fx[t-1][k])}return w}
@@ -4948,20 +4948,40 @@ if(!ASMB[t])ASMB[t]=T.sl.map(()=>"");
 T.sl.forEach((sn,i)=>{const l=el("label"),s=el("select");s.setAttribute("aria-label",sn);const o0=el("option","None");o0.value="";s.append(o0);for(const p of T.p.filter(p=>p[1]===i)){const o=el("option",p[0]);o.value=p[0];s.append(o)}s.value=ASMB[t][i];s.onchange=()=>{ASMB[t][i]=s.value;ad.disabled=!ASMB[t].some(Boolean)};l.append(sn,s);sl.append(l)});
 const pv=el("div","","pvr"),ad=el("button","Add "+ASMW[t],"add",asmAdd);ad.type="button";ad.disabled=!ASMB[t].some(Boolean);pv.append(ad);b.append(sl,pv);box.append(b);
 const ft=el("div","","jfoot");
-if(!ASMcur&&L.length){const sv=el("button","＋ Save these "+(t==="KDrive"?"K-Drives":T.pl.toLowerCase())+" as a set","csSave",()=>{const s=setsMake(sUnique(ASMN[t]+" set"),null,t);s.asm=L.map(a=>({t:a.t,p:a.p.slice(),q:1,off:a.off?1:0,u:a.u?1:0}));s.as=t;setsSave();asUi();window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?ASMW[t]:T.pl.toLowerCase()}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])});sv.type="button";ft.append(sv)}
+if(!ASMcur&&L.length){const sv=el("button","＋ Save these "+(t==="KDrive"?"K-Drives":T.pl.toLowerCase())+" as a set","csSave",()=>{const s=setsMake(sUnique(ASMN[t]+" set"),null,t);s.asm=L.map(a=>({t:a.t,p:a.p.slice(),q:1,off:a.off?1:0,u:a.u?1:0}));s.as=t;setsSave();asUi();asMark(t);window.arsBox("Set saved",[el("p",`"${s.name}" is in Sets with ${L.length} ${L.length===1?ASMW[t]:T.pl.toLowerCase()}.`)],[["Stay here",""],["Open Sets","go",()=>{setsOpen=s.id;go(-14)}]])});sv.type="button";ft.append(sv)}
 box.append(ft);
 const nt=el("div","","rcnote");nt.append(el("i","i"),el("span",(t==="Zaw"||t==="Kitgun"||t==="Moa"||t==="Hound"||t==="KDrive"?"Parts have no numbers, so pick them by name. ":"")+"Blueprints are single use and counted per part."));box.append(nt)}
 function asmDraw(t){const c=asmCalc(t),out=$("ampOut");asmLeft(t);
 if(ampTab==="parts")asmPartsTab(out,t);else if(!c.per.length)out.replaceChildren(el("div",asmList().length?"Nothing is counted. Tick at least one on the left.":"Nothing here yet. Add one on the left and its parts and resources show up here.","rcempty"));else if(ampTab==="all")asmAllTab(out,c);else asmPerTab(out,c,t)}
 function asmHook(){ampPage();const p=$("ampPage");if(ASMcur&&!SETS.includes(ASMcur))ASMcur=AMPcur=null;if(AMPcur&&!ASMcur)ASMcur=AMPcur;if(ASMcur&&!AMPcur)AMPcur=ASMcur;
 if(!p.dataset.a){p.dataset.a="1";p.querySelector(".rch p").textContent="Build amps, zaws, kitguns, moa, hounds and K-Drives from parts and see everything they need.";p.querySelector(".rch h2").textContent="Assembly";const pl=el("div","","asm-pills");pl.id="asmPills";p.querySelector(".rch").after(pl);const bx=el("div","");bx.id="asmL";bx.hidden=true;p.querySelector(".rcl").prepend(bx)}
-const pl=$("asmPills");pl.replaceChildren(...ASMTP.map(t=>{const lk=asmLock()&&asmLock()!==t,b=el("button","","asm-pill"+(t===ASMT?" on":"")+(lk?" lock":""),()=>{ASMT=t;ampDraw()});b.type="button";if(lk){b.disabled=true;b.title="This set holds "+ASMN[asmLock()]+" builds only"}const ti=el("span","","ti");if(t==="Amp"){const im=document.createElement("img");im.alt="";im.src=ampPic("Propa Scaffold");ti.append(im)}else ti.append(asmPi((ASMP[{Zaw:"Mewan",Kitgun:"Shrewd",KDrive:"Arc Twelve"}[t]]||{p:ASMD.T[t].p[0]}).p[10],32));b.append(ti,el("span",ASMN[t]));b.setAttribute("aria-pressed",String(t===ASMT));return b}));
+const pl=$("asmPills");pl.replaceChildren(...ASMTP.map(t=>{const lk=asmLock()&&asmLock()!==t,b=el("button","","asm-pill"+(t===ASMT?" on":"")+(lk?" lock":""),()=>{if(t===ASMT)return;asGuard([ASMT],()=>{ASMT=t;ampDraw()},false)});b.type="button";if(lk){b.disabled=true;b.title="This set holds "+ASMN[asmLock()]+" builds only"}const ti=el("span","","ti");if(t==="Amp"){const im=document.createElement("img");im.alt="";im.src=ampPic("Propa Scaffold");ti.append(im)}else ti.append(asmPi((ASMP[{Zaw:"Mewan",Kitgun:"Shrewd",KDrive:"Arc Twelve"}[t]]||{p:ASMD.T[t].p[0]}).p[10],32));b.append(ti,el("span",ASMN[t]));b.setAttribute("aria-pressed",String(t===ASMT));return b}));
 const isA=ASMT==="Amp";p.querySelector(".rcl").classList.toggle("asm",!isA);$("asmL").hidden=isA;
 const pt=p.querySelector('.rctabs button[data-t="per"]');if(pt)pt.textContent=isA?"Per amp":"Per build";
 if(isA)return false;
 document.querySelectorAll("#ampPage .rctabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===ampTab));asmDraw(ASMT);return true}
 function asmInvRead(have,rec,pnd){const o={};for(const t in ASMD.T)for(const p of ASMD.T[t].p){if(!p[8])continue;const b="/Lotus/"+p[8],q=pnd&&pnd.get(b)||0;o[p[0]]=[Math.max(0,(rec.get(b)||0)-q),(have.get("/Lotus/"+p[9])||0)+q]}return o}
 $("ampBtn").onclick=()=>{AMPcur=ASMcur=null;go(-15)};
+
+/* leaving an unsaved Assembly list: ask to save it as a set; Assembly always opens empty */
+const AS_ALL=["Amp","Zaw","Kitgun","Moa","Hound","KDrive"];let ASSAVED={},ASDECL={};
+const asSig=k=>k==="Amp"?AMPSCR.map(a=>a.c+(a.off?"x":"")).join(","):ASMX.filter(a=>a.t===k).map(a=>a.p.join("|")+(a.off?"x":"")).join(",");
+const asCnt=k=>k==="Amp"?AMPSCR.length:ASMX.filter(a=>a.t===k).length;
+const asDirty=k=>{const n=asCnt(k);if(!n)return false;const s=asSig(k);return s!==ASSAVED[k]&&s!==ASDECL[k]};
+const asMark=k=>{ASSAVED[k]=asSig(k)};
+const asClear=()=>{AMPSCR.length=0;ASMX.length=0;ASSAVED={};ASDECL={};try{localStorage.setItem("arsenalAmps","[]");localStorage.setItem("arsenalAsm","[]")}catch{}};
+const asLbl=k=>{const n=asCnt(k);return n+" "+(k==="Amp"?(n===1?"amp":"amps"):(n===1?ASMW[k]:ASMD.T[k].pl.toLowerCase()))};
+function asSaveKind(k,name){const s=setsMake(name,null,k);if(k==="Amp")s.amps=AMPSCR.map(a=>({c:a.c,q:1,off:a.off?1:0,u:a.u?1:0}));else s.asm=ASMX.filter(a=>a.t===k).map(a=>({t:a.t,p:a.p.slice(),q:1,off:a.off?1:0,u:a.u?1:0}));s.as=k;setsSave();asUi();asMark(k);return s}
+function asGuard(kinds,done,leaving){if(ASMcur||AMPcur){done();return}const ds=kinds.filter(asDirty);if(!ds.length){done();return}
+ const p=el("p",(ds.length===1?"You have "+asLbl(ds[0])+" in this list. ":"You have "+ds.map(asLbl).join(", ")+" in your lists. ")+"The list is not saved as a set yet and is cleared when you leave Assembly. Do you want to save it as a set first?");
+ const ask=i=>{if(i>=ds.length){done();return}const k=ds[i];setTimeout(()=>setsAsk("Name this set",ASMN[k]+" set","Save",v=>{asSaveKind(k,v);ask(i+1)}),0)};
+ window.arsBox("Save "+(ds.length===1?"this list":"these lists")+" as a set?",[p],[["No, leave","",()=>{for(const k of ds)ASDECL[k]=asSig(k);done()}],["Yes, save","go",()=>ask(0)]])}
+{const g0=go;go=function(i){if(i===-15&&tab!==-15){if(!window.__asOpen){AMPcur=ASMcur=null;asClear()}window.__asOpen=0;return g0.apply(this,arguments)}
+ if(tab===-15&&i!==-15&&!window.__asPass&&!ASMcur&&!AMPcur){const a=arguments;asGuard(AS_ALL,()=>{asClear();window.__asPass=1;try{g0.apply(null,a)}finally{window.__asPass=0}},true);return}
+ return g0.apply(this,arguments)}}
+{const w=(nm,f)=>f;const o1=ampOpenSet;ampOpenSet=function(s){if(tab===-15&&!window.__asPass2&&!ASMcur&&!AMPcur){asGuard(AS_ALL,()=>{window.__asPass2=1;try{ampOpenSet(s)}finally{window.__asPass2=0}},false);return}window.__asOpen=1;try{return o1.apply(this,arguments)}finally{window.__asOpen=0}}
+ const o2=asmOpenSet;asmOpenSet=function(s,t){if(tab===-15&&!window.__asPass2&&!ASMcur&&!AMPcur){asGuard(AS_ALL,()=>{window.__asPass2=1;try{asmOpenSet(s,t)}finally{window.__asPass2=0}},false);return}window.__asOpen=1;try{return o2.apply(this,arguments)}finally{window.__asOpen=0}}}
+window.addEventListener("beforeunload",e=>{if(tab===-15&&!ASMcur&&!AMPcur&&AS_ALL.some(asDirty)){e.preventDefault();e.returnValue=""}});
 $("wheelBtn").onclick=()=>go(-2);
 $("sellBtn").onclick=()=>go(-4);$("circBtn").onclick=()=>go(-7);$("prBtn").onclick=()=>go(-8);$("synBtn").onclick=()=>go(-12);$("platBtn").onclick=()=>go(-5);$("buyBtn").onclick=()=>go(-13);$("rcBtn").onclick=()=>go(-6);
 document.fonts?.ready.then(()=>{if(tab===-2)drawWheel()});
